@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>北京交通流量大数据分析平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+
+        /* 主要内容 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0a 100%);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #00ff88, #00aaff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient 3s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: #888;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        /* 数据展示部分 */
+        .data-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #888;
+        }
+
+        /* 图表容器 */
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 模拟图表 */
+        .mock-chart {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to top, #00ff88, #00aaff);
+            border-radius: 5px 5px 0 0;
+            transition: height 0.5s ease;
+        }
+
+        /* 实时数据指示器 */
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* 交通热力图模拟 */
+        .heatmap-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .heatmap {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 15px;
+            padding: 1rem;
+        }
+
+        .heat-cell {
+            border-radius: 8px;
+            transition: all 0.5s ease;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .district-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .congestion-level {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .heat-cell:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.3);
+            z-index: 2;
+        }
+
+        .heatmap-legend {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .legend-label {
+            font-size: 12px;
+        }
+
+        /* 分析报告部分 */
+        .analysis-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .analysis-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .analysis-select {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .analysis-button {
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 0.8rem 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .analysis-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .analysis-button:disabled {
+            background: #555;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .analysis-result {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            min-height: 200px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100px;
+            color: #00ff88;
+        }
+
+        .loading-dots:after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* 预测图表 */
+        .prediction-chart {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 0 2rem 2rem;
+        }
+
+        .prediction-bar {
+            width: 40px;
+            background: linear-gradient(to top, #ffcc00, #ff9933);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            transition: height 0.5s ease;
+        }
+
+        .prediction-label {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+        }
+
+        .prediction-value {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: #ffcc00;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .heatmap {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(8, 1fr);
+            }
+            
+            .analysis-controls {
+                flex-direction: column;
+            }
+            
+            .analysis-select {
+                min-width: 100%;
+            }
+        }
+
+        /* 动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 页脚 */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            color: #888;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #00ff88;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">北京交通流量分析</div>
+            <ul class="nav-links">
+                <li><a href="#realtime">实时数据</a></li>
+                <li><a href="#analysis">分析报告</a></li>
+                <li><a href="#prediction">流量预测</a></li>
+                <li><a href="#about">关于我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要展示区域 -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <h1>北京交通流量大数据平台</h1>
+            <p>实时监控 · 智能分析 · 精准预测</p>
+            <a href="#realtime" class="cta-button">查看实时数据</a>
+        </div>
+    </section>
+
+    <!-- 实时数据展示 -->
+    <section id="realtime" class="data-section">
+        <h2 class="section-title">实时交通流量监控</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>实时</span>
+                </div>
+                <div class="stat-number" id="totalFlow">0</div>
+                <div class="stat-label">今日总流量</div>
+            </div>
+            
+            <div class="stat-card fade-in">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>实时</span>
+                </div>
+                <div class="stat-number" id="avgSpeed">0</div>
+                <div class="stat-label">平均车速 (km/h)</div>
+            </div>
+            
+            <div class="stat-card fade-in">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>实时</span>
+                </div>
+                <div class="stat-number" id="congestionIndex">0</div>
+                <div class="stat-label">拥堵指数</div>
+            </div>
+        </div>
+
+        <!-- 流量趋势图 -->
+        <div class="chart-container fade-in">
+            <h3 style="position: absolute; top: 1rem; left: 1rem;">24小时流量趋势</h3>
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span>实时更新</span>
+            </div>
+            <div class="mock-chart" id="trendChart"></div>
+        </div>
+
+        <!-- 区域热力图 -->
+        <div class="chart-container fade-in">
+            <h3 style="position: absolute; top: 1rem; left: 1rem;">区域交通热力图</h3>
+            <div class="live-indicator">
+                <span class="live-dot"></span>
+                <span>实时更新</span>
+            </div>
+            <div class="heatmap-container">
+                <div class="heatmap" id="heatmap"></div>
+                <div class="heatmap-legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #00ff88;"></div>
+                        <span class="legend-label">畅通</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ffcc00;"></div>
+                        <span class="legend-label">缓行</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ff3355;"></div>
+                        <span class="legend-label">拥堵</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分析报告部分 -->
+    <section id="analysis" class="data-section">
+        <h2 class="section-title">AI交通分析报告</h2>
+        
+        <div class="analysis-container fade-in">
+            <div class="analysis-controls">
+                <select class="analysis-select" id="analysisType">
+                    <option value="overall">整体交通状况分析</option>
+                    <option value="morning_peak">早高峰分析</option>
+                    <option value="evening_peak">晚高峰分析</option>
+                    <option value="weekend">周末交通分析</option>
+                    <option value="specific_area">特定区域分析</option>
+                </select>
+                
+                <select class="analysis-select" id="timeRange">
+                    <option value="today">今日数据</option>
+                    <option value="yesterday">昨日数据</option>
+                    <option value="week">本周数据</option>
+                    <option value="month">本月数据</option>
+                </select>
+                
+                <button class="analysis-button" id="generateReport">生成分析报告</button>
+            </div>
+            
+            <div class="analysis-result" id="analysisResult">
+                请选择分析类型和时间范围，然后点击"生成分析报告"按钮。
+            </div>
+        </div>
+    </section>
+
+    <!-- 流量预测部分 -->
+    <section id="prediction" class="data-section">
+        <h2 class="section-title">AI交通流量预测</h2>
+        
+        <div class="analysis-container fade-in">
+            <div class="analysis-controls">
+                <select class="analysis-select" id="predictionType">
+                    <option value="next_6_hours">未来6小时预测</option>
+                    <option value="next_12_hours">未来12小时预测</option>
+                    <option value="tomorrow">明日预测</option>
+                    <option value="weekend">周末预测</option>
+                </select>
+                
+                <select class="analysis-select" id="predictionArea">
+                    <option value="beijing">北京市整体</option>
+                    <option value="chaoyang">朝阳区</option>
+                    <option value="haidian">海淀区</option>
+                    <option value="dongcheng">东城区</option>
+                    <option value="xicheng">西城区</option>
+                </select>
+                
+                <button class="analysis-button" id="generatePrediction">生成流量预测</button>
+            </div>
+            
+            <div class="chart-container">
+                <h3 style="position: absolute; top: 1rem; left: 1rem;">交通流量预测</h3>
+                <div class="prediction-chart" id="predictionChart">
+                    <div class="loading">请选择预测类型和区域，然后点击"生成流量预测"按钮</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 北京交通流量大数据分析平台. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">📧</a>
+                <a href="#">📱</a>
+                <a href="#">💬</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 数字动画效果
+        function animateNumber(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // 初始化统计数据
+        window.addEventListener('load', () => {
+            // 模拟数据
+            animateNumber(document.getElementById('totalFlow'), 1587634);
+            animateNumber(document.getElementById('avgSpeed'), 42);
+            animateNumber(document.getElementById('congestionIndex'), 7.8);
+            
+            // 创建趋势图
+            createTrendChart();
+            
+            // 创建热力图
+            createHeatmap();
+            
+            // 开始热力图动态更新
+            startHeatmapUpdates();
+            
+            // 绑定分析报告按钮事件
+            document.getElementById('generateReport').addEventListener('click', generateAnalysisReport);
+            
+            // 绑定流量预测按钮事件
+            document.getElementById('generatePrediction').addEventListener('click', generateTrafficPrediction);
+        });
+
+        // 创建趋势图
+        function createTrendChart() {
+            const chart = document.getElementById('trendChart');
+            const hours = 24;
+            const barWidth = 100 / hours;
+            
+            for (let i = 0; i < hours; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.left = `${i * barWidth}%`;
+                bar.style.width = `${barWidth * 0.8}%`;
+                bar.style.height = `${Math.random() * 80 + 20}%`;
+                chart.appendChild(bar);
+            }
+        }
+
+        // 创建热力图
+        function createHeatmap() {
+            const heatmap = document.getElementById('heatmap');
+            heatmap.innerHTML = '';
+            
+            // 定义北京主要区域名称
+            const beijingDistricts = [
+                {name: "东城区", intensity: 3},
+                {name: "西城区", intensity: 4},
+                {name: "朝阳区", intensity: 7},
+                {name: "海淀区", intensity: 6},
+                {name: "丰台区", intensity: 5},
+                {name: "石景山区", intensity: 3},
+                {name: "通州区", intensity: 4},
+                {name: "大兴区", intensity: 5},
+                {name: "昌平区", intensity: 3},
+                {name: "顺义区", intensity: 2},
+                {name: "房山区", intensity: 2},
+                {name: "门头沟区", intensity: 1},
+                {name: "怀柔区", intensity: 1},
+                {name: "平谷区", intensity: 1},
+                {name: "密云区", intensity: 1},
+                {name: "延庆区", intensity: 1}
+            ];
+            
+            // 颜色渐变从绿色(畅通)到红色(拥堵)
+            const colors = [
+                '#00ff88', '#33ff66', '#66ff44', '#99ff22',
+                '#ccff00', '#ffcc00', '#ff9933', '#ff6644',
+                '#ff3355', '#ff0066'
+            ];
+            
+            // 创建16个区域的热力图
+            beijingDistricts.forEach(district => {
+                const cell = document.createElement('div');
+                cell.className = 'heat-cell';
+                cell.id = `district-${district.name}`;
+                
+                // 设置单元格颜色
+                cell.style.backgroundColor = colors[district.intensity];
+                
+                // 添加区域名称和拥堵级别
+                const nameElement = document.createElement('div');
+                nameElement.className = 'district-name';
+                nameElement.textContent = district.name;
+                
+                const levelElement = document.createElement('div');
+                levelElement.className = 'congestion-level';
+                levelElement.textContent = `拥堵指数: ${district.intensity + 1}/10`;
+                
+                cell.appendChild(nameElement);
+                cell.appendChild(levelElement);
+                
+                heatmap.appendChild(cell);
+            });
+        }
+
+        // 更新热力图数据
+        function updateHeatmap() {
+            // 颜色渐变从绿色(畅通)到红色(拥堵)
+            const colors = [
+                '#00ff88', '#33ff66', '#66ff44', '#99ff22',
+                '#ccff00', '#ffcc00', '#ff9933', '#ff6644',
+                '#ff3355', '#ff0066'
+            ];
+            
+            // 拥堵级别描述
+            const levelDescriptions = ["畅通", "基本畅通", "轻度拥堵", "中度拥堵", "重度拥堵"];
+            
+            // 更新每个区域的数据
+            document.querySelectorAll('.heat-cell').forEach(cell => {
+                // 有20%的概率轻微调整该区域的拥堵指数
+                if (Math.random() < 0.2) {
+                    const currentColor = cell.style.backgroundColor;
+                    const currentIntensity = colors.indexOf(currentColor);
+                    
+                    // 轻微调整拥堵指数（±1）
+                    let newIntensity = currentIntensity;
+                    if (Math.random() < 0.5 && currentIntensity > 0) {
+                        newIntensity = currentIntensity - 1; // 改善
+                    } else if (currentIntensity < 9) {
+                        newIntensity = currentIntensity + 1; // 恶化
+                    }
+                    
+                    // 更新颜色
+                    cell.style.backgroundColor = colors[newIntensity];
+                    
+                    // 更新拥堵级别描述
+                    const levelElement = cell.querySelector('.congestion-level');
+                    const levelIndex = Math.min(Math.floor(newIntensity / 2), 4);
+                    levelElement.textContent = `${levelDescriptions[levelIndex]} - 指数: ${newIntensity + 1}/10`;
+                }
+            });
+        }
+
+        // 开始热力图动态更新
+        function startHeatmapUpdates() {
+            setInterval(updateHeatmap, 10000); // 每10秒更新一次
+        }
+
+        // 模拟DeepSeek API调用 - 分析报告
+        async function callDeepSeekAnalysis(analysisType, timeRange) {
+            // 模拟API调用延迟
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            
+            // 模拟不同的分析报告内容
+            const reports = {
+                overall: {
+                    today: `基于今日实时数据，北京交通整体状况分析：
+
+- 整体拥堵指数：7.8/10，属于中度拥堵
+- 平均车速：42km/h，较昨日下降3%
+- 交通流量峰值：上午8:30-9:30，下午17:30-19:00
+
+主要拥堵区域：
+- 朝阳区CBD区域：拥堵指数9.2，建议绕行东四环
+- 海淀区中关村：拥堵指数8.7，建议错峰出行
+- 东城区王府井：拥堵指数8.5，建议使用公共交通
+
+建议措施：
+1. 早高峰期间建议提前30分钟出行
+2. 晚高峰期间建议选择地铁等公共交通
+3. 关注实时路况，避开施工路段
+
+数据分析时间：${new Date().toLocaleString()}`,
+                    yesterday: `基于昨日数据，北京交通状况回顾分析：
+
+- 整体拥堵指数：7.5/10，较平日略有上升
+- 平均车速：43km/h，与上周同期基本持平
+- 交通事故数量：23起，主要集中在环路出口
+
+主要特点：
+- 早高峰持续时间较长，从7:30持续到10:00
+- 晚高峰提前至16:30开始，可能与天气因素有关
+- 夜间交通流量较平日增加15%，可能与大型活动有关
+
+趋势分析：
+- 环比上周，拥堵指数上升0.3点
+- 同比上月，平均车速下降2km/h
+- 预计本周交通压力将持续增大
+
+数据分析时间：${new Date().toLocaleString()}`
+                },
+                morning_peak: {
+                    today: `今日早高峰交通分析报告：
+
+时间范围：07:00-10:00
+整体拥堵指数：8.9/10，属于重度拥堵
+
+热点区域：
+1. 国贸桥区域 - 拥堵指数9.8
+   - 建议绕行路线：东四环或广渠路
+   - 预计通行时间：较平时增加45分钟
+
+2. 西直门桥区域 - 拥堵指数9.5
+   - 建议绕行路线：西外大街或车公庄大街
+   - 地铁2号线可作为替代方案
+
+3. 中关村大街 - 拥堵指数9.3
+   - 建议错峰出行：9:30后交通压力明显缓解
+
+原因分析：
+- 今日早高峰期间有3起交通事故
+- 朝阳北路有道路施工影响
+- 天气晴朗，私家车出行量增加12%
+
+预测建议：
+- 明日早高峰预计拥堵指数8.7
+- 建议出行时间：07:00前或09:30后
+
+数据分析时间：${new Date().toLocaleString()}`
+                },
+                evening_peak: {
+                    today: `今日晚高峰交通分析报告：
+
+时间范围：17:00-20:00
+整体拥堵指数：9.2/10，属于重度拥堵
+
+主要拥堵路段：
+- 东三环国贸至双井：拥堵指数9.8
+- 西二环复兴门至西直门：拥堵指数9.6
+- 北四环中关村段：拥堵指数9.4
+
+交通特点：
+- 17:30-18:30为最拥堵时段
+- 环路出口处排队现象严重
+- 公共交通客流量较平日增加18%
+
+建议措施：
+1. 建议使用地铁1号线、10号线等公共交通
+2. 如需驾车，建议选择17:00前或19:30后出行
+3. 关注实时路况，及时调整路线
+
+天气影响：
+- 今日傍晚有小雨，可能进一步加剧拥堵
+- 建议提前准备雨具，注意行车安全
+
+数据分析时间：${new Date().toLocaleString()}`
+                }
+            };
+            
+            // 返回对应的报告，如果没有则返回默认报告
+            return reports[analysisType]?.[timeRange] || 
+                   `基于${timeRange === 'today' ? '今日' : '昨日'}数据的${analysisType}分析报告正在生成中...
+
+初步分析显示：
+- 交通整体状况：中度拥堵
+- 主要拥堵点：环路交汇处、商业区周边
+- 建议出行时间：错开高峰时段
+
+详细分析报告即将完成...
+
+数据分析时间：${new Date().toLocaleString()}`;
+        }
+
+        // 生成分析报告
+        async function generateAnalysisReport() {
+            const analysisType = document.getElementById('analysisType').value;
+            const timeRange = document.getElementById('timeRange').value;
+            const resultElement = document.getElementById('analysisResult');
+            const button = document.getElementById('generateReport');
+            
+            // 禁用按钮，防止重复点击
+            button.disabled = true;
+            button.textContent = '分析中...';
+            
+            // 显示加载状态
+            resultElement.innerHTML = '<div class="loading">AI正在分析交通数据<span class="loading-dots"></span></div>';
+            
+            try {
+                // 调用模拟的DeepSeek API
+                const report = await callDeepSeekAnalysis(analysisType, timeRange);
+                
+                // 显示分析结果
+                resultElement.textContent = report;
+            } catch (error) {
+                resultElement.textContent = `分析报告生成失败：${error.message}\n\n请稍后重试或联系技术支持。`;
+            } finally {
+                // 恢复按钮状态
+                button.disabled = false;
+                button.textContent = '生成分析报告';
+            }
+        }
+
+        // 模拟DeepSeek API调用 - 流量预测
+        async function callDeepSeekPrediction(predictionType, area) {
+            // 模拟API调用延迟
+            await new Promise(resolve => setTimeout(resolve, 2500));
+            
+            // 生成预测数据
+            let hours = 6;
+            let labels = [];
+            let data = [];
+            
+            if (predictionType === 'next_6_hours') {
+                hours = 6;
+                for (let i = 1; i <= hours; i++) {
+                    labels.push(`+${i}小时`);
+                    // 生成合理的预测数据
+                    data.push(Math.floor(30 + Math.random() * 40));
+                }
+            } else if (predictionType === 'next_12_hours') {
+                hours = 12;
+                for (let i = 1; i <= hours; i++) {
+                    labels.push(i <= 6 ? `+${i}小时` : `+${i-6}小时`);
+                    // 生成合理的预测数据，考虑早晚高峰
+                    let value = 30 + Math.random() * 40;
+                    if (i >= 7 && i <= 9) value += 15; // 早高峰
+                    if (i >= 16 && i <= 18) value += 20; // 晚高峰
+                    data.push(Math.floor(value));
+                }
+            } else if (predictionType === 'tomorrow') {
+                hours = 24;
+                for (let i = 0; i < hours; i++) {
+                    labels.push(`${i}:00`);
+                    // 生成合理的预测数据，考虑早晚高峰
+                    let value = 20 + Math.random() * 30;
+                    if (i >= 7 && i <= 9) value += 25; // 早高峰
+                    if (i >= 17 && i <= 19) value += 30; // 晚高峰
+                    if (i >= 22 || i <= 5) value -= 15; // 夜间
+                    data.push(Math.floor(value));
+                }
+            }
+            
+            return {
+                labels: labels,
+                data: data,
+                summary: `基于历史数据和实时交通状况，${area}${predictionType === 'next_6_hours' ? '未来6小时' : predictionType === 'next_12_hours' ? '未来12小时' : '明日'}交通流量预测：
+
+- 预计平均拥堵指数：${(data.reduce((a, b) => a + b, 0) / data.length / 10).toFixed(1)}/10
+- 高峰时段：${predictionType === 'tomorrow' ? '07:00-09:30, 17:00-19:30' : '第2-4小时'}
+- 建议出行时间：${predictionType === 'tomorrow' ? '10:00-16:00' : '前2小时'}
+
+注意事项：
+1. 预测基于历史模式、实时路况和天气因素
+2. 如遇突发事件，实际交通状况可能有所偏差
+3. 建议结合实时导航调整出行计划
+
+预测生成时间：${new Date().toLocaleString()}`
+            };
+        }
+
+        // 生成流量预测
+        async function generateTrafficPrediction() {
+            const predictionType = document.getElementById('predictionType').value;
+            const area = document.getElementById('predictionArea').value;
+            const chartElement = document.getElementById('predictionChart');
+            const button = document.getElementById('generatePrediction');
+            
+            // 禁用按钮，防止重复点击
+            button.disabled = true;
+            button.textContent = '预测中...';
+            
+            // 显示加载状态
+            chartElement.innerHTML = '<div class="loading">AI正在预测交通流量<span class="loading-dots"></span></div>';
+            
+            try {
+                // 调用模拟的DeepSeek API
+                const prediction = await callDeepSeekPrediction(predictionType, area);
+                
+                // 清除加载状态
+                chartElement.innerHTML = '';
+                
+                // 创建预测图表
+                const maxValue = Math.max(...prediction.data);
+                
+                prediction.labels.forEach((label, index) => {
+                    const bar = document.createElement('div');
+                    bar.className = 'prediction-bar';
+                    bar.style.height = `${(prediction.data[index] / maxValue) * 80}%`;
+                    
+                    const valueLabel = document.createElement('div');
+                    valueLabel.className = 'prediction-value';
+                    valueLabel.textContent = prediction.data[index];
+                    
+                    const timeLabel = document.createElement('div');
+                    timeLabel.className = 'prediction-label';
+                    timeLabel.textContent = label;
+                    
+                    bar.appendChild(valueLabel);
+                    bar.appendChild(timeLabel);
+                    chartElement.appendChild(bar);
+                });
+                
+                // 显示预测摘要
+                const summary = document.createElement('div');
+                summary.style.cssText = 'position: absolute; bottom: 1rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 8px; font-size: 14px;';
+                summary.textContent = prediction.summary;
+                chartElement.appendChild(summary);
+                
+            } catch (error) {
+                chartElement.innerHTML = `<div style="display: flex; justify-content: center; align-items: center; height: 100%; color: #ff3355;">流量预测生成失败：${error.message}</div>`;
+            } finally {
+                // 恢复按钮状态
+                button.disabled = false;
+                button.textContent = '生成流量预测';
+            }
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .chart-container, .analysis-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // 模拟实时数据更新
+        setInterval(() => {
+            // 更新总流量
+            const currentFlow = parseInt(document.getElementById('totalFlow').textContent.replace(/,/g, ''));
+            const newFlow = currentFlow + Math.floor(Math.random() * 100);
+            document.getElementById('totalFlow').textContent = newFlow.toLocaleString();
+            
+            // 更新平均速度
+            const newSpeed = 35 + Math.floor(Math.random() * 20);
+            document.getElementById('avgSpeed').textContent = newSpeed;
+            
+            // 更新拥堵指数
+            const newCongestion = (5 + Math.random() * 5).toFixed(1);
+            document.getElementById('congestionIndex').textContent = newCongestion;
+        }, 5000);
+    </script>
+</body>
+</html>
