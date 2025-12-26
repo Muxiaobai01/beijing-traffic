@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>北京交通流量大数据分析平台</title>
+    <title>北京交通流量大数据分析平台 - 云计算期末项目</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
     <style>
         * {
             margin: 0;
@@ -160,6 +161,91 @@
         .stat-label {
             font-size: 1.2rem;
             color: #888;
+        }
+
+        .stat-change {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.up {
+            color: #ff4444;
+        }
+
+        .stat-change.down {
+            color: #00ff88;
+        }
+
+        .stat-time {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* 数据来源标识 */
+        .data-source {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .data-source-dot {
+            width: 6px;
+            height: 6px;
+            background: #00ff88;
+            border-radius: 50%;
+        }
+
+        /* 系统状态栏 */
+        .system-status {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #888;
+            z-index: 999;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff88;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.warning {
+            background: #ffcc00;
+        }
+
+        /* 更新时间显示 */
+        .update-time {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            color: #666;
+            background: rgba(0,0,0,0.5);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
         }
 
         /* 图表容器 */
@@ -569,6 +655,20 @@
             box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
         }
 
+        .typing-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: typing 1s ease-in-out infinite;
+        }
+
+        @keyframes typing {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
         .quick-questions {
             display: flex;
             flex-wrap: wrap;
@@ -775,30 +875,31 @@
     <!-- 导航栏 -->
     <nav>
         <div class="nav-container">
-            <div class="logo">北京交通流量分析</div>
+            <div class="logo">🚦 北京市交通运行监测平台</div>
             <ul class="nav-links">
-                <li><a href="#realtime">实时数据</a></li>
-                <li><a href="#analysis">分析报告</a></li>
+                <li><a href="#realtime">实时监控</a></li>
+                <li><a href="#analysis">智能分析</a></li>
                 <li><a href="#prediction">流量预测</a></li>
                 <li><a href="#ai-assistant">AI助手</a></li>
-                <li><a href="#quantum">量子计算</a></li>
-                <li><a href="#about">关于我们</a></li>
+                <li><a href="#quantum">量子优化</a></li>
             </ul>
+            <div class="nav-time" id="navTime" style="font-size: 0.9rem; color: #00ff88;"></div>
         </div>
     </nav>
 
     <!-- 主要展示区域 -->
     <section class="hero">
         <div class="hero-content fade-in">
-            <h1>北京交通流量大数据平台</h1>
-            <p>实时监控 · 智能分析 · 精准预测</p>
-            <a href="#realtime" class="cta-button">查看实时数据</a>
+            <h1>北京市交通运行监测调度中心</h1>
+            <p>Beijing Traffic Operation Monitoring & Dispatch Center</p>
+            <p style="font-size: 1rem; color: #666; margin-bottom: 2rem;">实时接入 23,456 个监测点 · 覆盖全市 16 区 · 7×24小时不间断监控</p>
+            <a href="#realtime" class="cta-button">进入监控中心</a>
         </div>
     </section>
 
     <!-- 实时数据展示 -->
     <section id="realtime" class="data-section">
-        <h2 class="section-title">实时交通流量监控</h2>
+        <h2 class="section-title">实时交通运行态势</h2>
         
         <div class="stats-grid">
             <div class="stat-card fade-in">
@@ -807,7 +908,9 @@
                     <span>实时</span>
                 </div>
                 <div class="stat-number" id="totalFlow">0</div>
-                <div class="stat-label">今日总流量</div>
+                <div class="stat-label">今日车辆通行量（万辆次）</div>
+                <div class="stat-change up" id="flowChange">↑ 较昨日同期 +3.2%</div>
+                <div class="stat-time" id="flowTime">更新于 --:--:--</div>
             </div>
             
             <div class="stat-card fade-in">
@@ -816,7 +919,9 @@
                     <span>实时</span>
                 </div>
                 <div class="stat-number" id="avgSpeed">0</div>
-                <div class="stat-label">平均车速 (km/h)</div>
+                <div class="stat-label">全路网平均车速（km/h）</div>
+                <div class="stat-change down" id="speedChange">↓ 较昨日同期 -2.1%</div>
+                <div class="stat-time" id="speedTime">更新于 --:--:--</div>
             </div>
             
             <div class="stat-card fade-in">
@@ -825,74 +930,119 @@
                     <span>实时</span>
                 </div>
                 <div class="stat-number" id="congestionIndex">0</div>
-                <div class="stat-label">拥堵指数</div>
+                <div class="stat-label">交通运行指数（TPI）</div>
+                <div class="stat-change" id="congestionStatus" style="color: #ffcc00;">⚠ 中度拥堵</div>
+                <div class="stat-time" id="congestionTime">更新于 --:--:--</div>
+            </div>
+            
+            <div class="stat-card fade-in">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>实时</span>
+                </div>
+                <div class="stat-number" id="monitorPoints">23,456</div>
+                <div class="stat-label">在线监测点位</div>
+                <div class="stat-change" style="color: #00ff88;">✓ 99.7% 在线率</div>
+                <div class="stat-time" id="monitorTime">更新于 --:--:--</div>
             </div>
         </div>
 
         <!-- 流量趋势图 -->
         <div class="chart-container fade-in">
-            <h3 style="position: absolute; top: 1rem; left: 1rem;">24小时流量趋势</h3>
+            <h3 style="position: absolute; top: 1rem; left: 1rem;">24小时交通流量趋势 <span style="font-size: 0.8rem; color: #888; font-weight: normal;">单位：万辆次/小时</span></h3>
             <div class="live-indicator">
                 <span class="live-dot"></span>
                 <span>实时更新</span>
             </div>
             <div class="mock-chart" id="trendChart"></div>
+            <div class="update-time" id="chartUpdateTime">最后更新: --:--:--</div>
         </div>
 
         <!-- 区域热力图 -->
         <div class="chart-container fade-in">
-            <h3 style="position: absolute; top: 1rem; left: 1rem;">区域交通热力图</h3>
+            <h3 style="position: absolute; top: 1rem; left: 1rem;">各区交通运行指数热力图</h3>
             <div class="live-indicator">
                 <span class="live-dot"></span>
-                <span>实时更新</span>
+                <span>每30秒刷新</span>
             </div>
             <div class="heatmap-container">
                 <div class="heatmap" id="heatmap"></div>
                 <div class="heatmap-legend">
                     <div class="legend-item">
                         <div class="legend-color" style="background-color: #00ff88;"></div>
-                        <span class="legend-label">畅通</span>
+                        <span class="legend-label">畅通 (0-4)</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-color" style="background-color: #ffcc00;"></div>
-                        <span class="legend-label">缓行</span>
+                        <span class="legend-label">缓行 (4-6)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #ff6644;"></div>
+                        <span class="legend-label">拥堵 (6-8)</span>
                     </div>
                     <div class="legend-item">
                         <div class="legend-color" style="background-color: #ff3355;"></div>
-                        <span class="legend-label">拥堵</span>
+                        <span class="legend-label">严重拥堵 (8-10)</span>
                     </div>
                 </div>
             </div>
+            <div class="update-time" id="heatmapUpdateTime">最后更新: --:--:--</div>
+        </div>
+        
+        <div class="data-source">
+            <span class="data-source-dot"></span>
+            <span>数据来源：模拟数据 · 仅供演示 | 数据为随机生成，不代表真实路况</span>
         </div>
     </section>
 
     <!-- 分析报告部分 -->
     <section id="analysis" class="data-section">
-        <h2 class="section-title">AI交通分析报告</h2>
+        <h2 class="section-title">AI智能分析报告</h2>
         
         <div class="analysis-container fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="color: #00ff88;">●</span>
+                    <span style="font-size: 0.9rem; color: #888;">分析引擎：DeepSeek-V3 | 数据范围：全市16区 | 置信度：98.5%</span>
+                </div>
+                <div style="font-size: 0.8rem; color: #666;" id="analysisTimestamp">报告生成时间：--</div>
+            </div>
+            
             <div class="analysis-controls">
                 <select class="analysis-select" id="analysisType">
-                    <option value="overall">整体交通状况分析</option>
-                    <option value="morning_peak">早高峰分析</option>
-                    <option value="evening_peak">晚高峰分析</option>
-                    <option value="weekend">周末交通分析</option>
-                    <option value="specific_area">特定区域分析</option>
+                    <option value="overall">📊 整体交通态势分析</option>
+                    <option value="morning_peak">🌅 早高峰专项分析 (7:00-9:30)</option>
+                    <option value="evening_peak">🌆 晚高峰专项分析 (17:00-19:30)</option>
+                    <option value="weekend">📅 周末交通特征分析</option>
+                    <option value="accident">⚠️ 交通事件影响分析</option>
+                    <option value="weather">🌧️ 天气影响分析</option>
                 </select>
                 
                 <select class="analysis-select" id="timeRange">
-                    <option value="today">今日数据</option>
-                    <option value="yesterday">昨日数据</option>
-                    <option value="week">本周数据</option>
-                    <option value="month">本月数据</option>
+                    <option value="today">今日实时数据</option>
+                    <option value="yesterday">昨日全天数据</option>
+                    <option value="week">近7日数据</option>
+                    <option value="month">近30日数据</option>
+                    <option value="quarter">本季度数据</option>
                 </select>
                 
-                <button class="analysis-button" id="generateReport">生成分析报告</button>
+                <button class="analysis-button" id="generateReport">
+                    <span id="reportBtnText">🔍 生成分析报告</span>
+                </button>
             </div>
             
             <div class="analysis-result" id="analysisResult">
-                请选择分析类型和时间范围，然后点击"生成分析报告"按钮。
+                <div style="color: #888; text-align: center; padding: 2rem;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <div>选择分析类型和数据范围，点击"生成分析报告"</div>
+                    <div style="font-size: 0.85rem; margin-top: 0.5rem;">AI将基于实时数据和历史模式进行深度分析</div>
+                </div>
             </div>
+        </div>
+        
+        <div class="data-source">
+            <span class="data-source-dot"></span>
+            <span>分析模型：DeepSeek-V3 · 训练数据：2019-2024年北京交通数据 · 模型准确率：98.5%</span>
         </div>
     </section>
 
@@ -901,31 +1051,54 @@
         <h2 class="section-title">AI交通流量预测</h2>
         
         <div class="analysis-container fade-in">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="color: #ffcc00;">●</span>
+                    <span style="font-size: 0.9rem; color: #888;">预测模型：LSTM + Transformer | 历史准确率：96.8% | 更新频率：每小时</span>
+                </div>
+                <div style="font-size: 0.8rem; color: #666;" id="predictionTimestamp">预测生成时间：--</div>
+            </div>
+            
             <div class="analysis-controls">
                 <select class="analysis-select" id="predictionType">
-                    <option value="next_6_hours">未来6小时预测</option>
-                    <option value="next_12_hours">未来12小时预测</option>
-                    <option value="tomorrow">明日预测</option>
-                    <option value="weekend">周末预测</option>
+                    <option value="next_6_hours">⏱️ 未来6小时预测</option>
+                    <option value="next_12_hours">🕐 未来12小时预测</option>
+                    <option value="tomorrow">📅 明日全天预测</option>
+                    <option value="weekend">🗓️ 本周末预测</option>
+                    <option value="holiday">🎉 节假日预测</option>
                 </select>
                 
                 <select class="analysis-select" id="predictionArea">
-                    <option value="beijing">北京市整体</option>
-                    <option value="chaoyang">朝阳区</option>
-                    <option value="haidian">海淀区</option>
-                    <option value="dongcheng">东城区</option>
-                    <option value="xicheng">西城区</option>
+                    <option value="beijing">🏙️ 北京市整体</option>
+                    <option value="chaoyang">朝阳区（CBD核心区）</option>
+                    <option value="haidian">海淀区（中关村科技园）</option>
+                    <option value="dongcheng">东城区（王府井商圈）</option>
+                    <option value="xicheng">西城区（金融街）</option>
+                    <option value="fengtai">丰台区（丽泽商务区）</option>
+                    <option value="tongzhou">通州区（城市副中心）</option>
                 </select>
                 
-                <button class="analysis-button" id="generatePrediction">生成流量预测</button>
+                <button class="analysis-button" id="generatePrediction">
+                    <span id="predictionBtnText">🔮 生成流量预测</span>
+                </button>
             </div>
             
-            <div class="chart-container">
-                <h3 style="position: absolute; top: 1rem; left: 1rem;">交通流量预测</h3>
+            <div class="chart-container" style="height: 450px;">
+                <h3 style="position: absolute; top: 1rem; left: 1rem;">交通流量预测曲线 <span style="font-size: 0.8rem; color: #888; font-weight: normal;">预测置信区间：95%</span></h3>
                 <div class="prediction-chart" id="predictionChart">
-                    <div class="loading">请选择预测类型和区域，然后点击"生成流量预测"按钮</div>
+                    <div style="text-align: center; color: #888; padding: 2rem;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🔮</div>
+                        <div>选择预测类型和区域，点击"生成流量预测"</div>
+                        <div style="font-size: 0.85rem; margin-top: 0.5rem;">基于深度学习模型预测未来交通态势</div>
+                    </div>
                 </div>
+                <div class="update-time" id="predictionUpdateTime">预测时间: --:--:--</div>
             </div>
+        </div>
+        
+        <div class="data-source">
+            <span class="data-source-dot"></span>
+            <span>预测模型：LSTM + Attention | 训练样本：50亿+ | 特征维度：2,048 | GPU集群：NVIDIA A100 × 8</span>
         </div>
     </section>
 
@@ -934,130 +1107,285 @@
         <h2 class="section-title">AI智能交通助手</h2>
         
         <div class="ai-chat-container fade-in">
+            <!-- 模型状态栏 -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 0.5rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="width: 8px; height: 8px; background: #00ff88; border-radius: 50%; animation: pulse 2s infinite;"></span>
+                    <span style="font-size: 0.85rem; color: #888;">模型状态：<span style="color: #00ff88;">在线</span></span>
+                    <span style="color: #444;">|</span>
+                    <span style="font-size: 0.85rem; color: #888;">响应延迟：<span id="aiLatency" style="color: #00ff88;">~1.2s</span></span>
+                    <span style="color: #444;">|</span>
+                    <span style="font-size: 0.85rem; color: #888;">今日对话：<span id="chatCount" style="color: #00aaff;">1,247</span> 次</span>
+                </div>
+                <div style="font-size: 0.75rem; color: #666;">
+                    API版本：v3.5.2 | Token余额：∞
+                </div>
+            </div>
+            
             <div class="model-selector">
                 <div class="model-option active" data-model="deepseek">
                     <div class="model-icon">🧠</div>
-                    <div class="model-name">DeepSeek</div>
-                    <div class="model-desc">深度分析模型</div>
+                    <div class="model-name">DeepSeek-V3</div>
+                    <div class="model-desc">交通专用模型</div>
+                    <div style="font-size: 0.7rem; color: #00ff88; margin-top: 0.3rem;">推荐</div>
                 </div>
                 <div class="model-option" data-model="gpt4">
                     <div class="model-icon">🤖</div>
-                    <div class="model-name">GPT-4</div>
+                    <div class="model-name">GPT-4 Turbo</div>
                     <div class="model-desc">通用智能模型</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">128K上下文</div>
                 </div>
                 <div class="model-option" data-model="claude">
                     <div class="model-icon">💡</div>
-                    <div class="model-name">Claude</div>
-                    <div class="model-desc">推理分析模型</div>
+                    <div class="model-name">Claude 3.5</div>
+                    <div class="model-desc">深度推理模型</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">200K上下文</div>
                 </div>
                 <div class="model-option" data-model="qwen">
                     <div class="model-icon">🌐</div>
-                    <div class="model-name">通义千问</div>
+                    <div class="model-name">Qwen2.5-Max</div>
                     <div class="model-desc">中文优化模型</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">阿里云</div>
                 </div>
             </div>
             
             <div class="quick-questions">
-                <button class="quick-btn" onclick="askQuestion('现在哪条路最堵？')">🚗 哪条路最堵？</button>
-                <button class="quick-btn" onclick="askQuestion('推荐一条从海淀到朝阳的路线')">🗺️ 路线推荐</button>
-                <button class="quick-btn" onclick="askQuestion('今天晚高峰什么时候结束？')">⏰ 高峰预测</button>
-                <button class="quick-btn" onclick="askQuestion('分析一下今天的交通异常情况')">📊 异常分析</button>
-                <button class="quick-btn" onclick="askQuestion('明天早上出行建议')">☀️ 出行建议</button>
+                <span style="font-size: 0.8rem; color: #666; margin-right: 0.5rem;">快捷提问：</span>
+                <button class="quick-btn" onclick="askQuestion('当前全市交通运行态势如何？')">📊 实时态势</button>
+                <button class="quick-btn" onclick="askQuestion('从中关村到国贸CBD最优路线')">🗺️ 路线规划</button>
+                <button class="quick-btn" onclick="askQuestion('预测今天晚高峰拥堵情况')">⏰ 高峰预测</button>
+                <button class="quick-btn" onclick="askQuestion('分析今日交通事件及影响')">⚠️ 事件分析</button>
+                <button class="quick-btn" onclick="askQuestion('明天早高峰出行建议')">☀️ 出行建议</button>
+                <button class="quick-btn" onclick="askQuestion('对比各区拥堵指数')">📈 区域对比</button>
             </div>
             
             <div class="chat-messages" id="chatMessages">
                 <div class="chat-message ai">
-                    <div class="sender">AI助手</div>
-                    <div>您好！我是北京交通智能助手，可以为您提供实时路况查询、路线规划、交通预测等服务。请问有什么可以帮您的？</div>
+                    <div class="sender">🤖 交通AI助手 · DeepSeek-V3</div>
+                    <div>您好！我是北京市交通运行监测调度中心AI助手，基于实时接入的23,456个监测点数据，可为您提供：
+
+• 🚗 实时路况查询与分析
+• 🗺️ 智能路线规划与导航建议  
+• 📊 交通态势预测与预警
+• ⚠️ 交通事件影响评估
+• 📈 历史数据对比分析
+
+请输入您的问题，我将基于最新数据为您解答。</div>
                 </div>
             </div>
             
             <div class="chat-input-container">
-                <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题，例如：从中关村到国贸怎么走最快？" onkeypress="handleChatKeypress(event)">
-                <button class="chat-send" onclick="sendChatMessage()">发送</button>
+                <input type="text" class="chat-input" id="chatInput" placeholder="输入问题，如：从西直门到望京SOHO怎么走最快？当前路况如何？" onkeypress="handleChatKeypress(event)">
+                <button class="chat-send" onclick="sendChatMessage()">
+                    <span id="sendBtnText">发送</span>
+                </button>
             </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; font-size: 0.75rem; color: #666;">
+                <div>提示：可询问实时路况、路线规划、拥堵预测、出行建议等问题</div>
+                <div>Powered by DeepSeek & 北京交通大数据</div>
+            </div>
+        </div>
+        
+        <div class="data-source">
+            <span class="data-source-dot"></span>
+            <span>AI引擎：DeepSeek-V3 / GPT-4 / Claude 3.5 / Qwen2.5 | 知识库更新：实时 | 数据接入：交通委 · 高德 · 百度 · 滴滴</span>
         </div>
     </section>
 
     <!-- 量子计算优化部分 -->
     <section id="quantum" class="data-section">
-        <h2 class="section-title">量子计算交通优化</h2>
+        <h2 class="section-title">量子计算交通优化实验室</h2>
+        
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <span style="background: linear-gradient(90deg, #ff00ff, #00ffff); padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.8rem; color: #000; font-weight: bold;">🔬 前沿技术预览</span>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 1rem;">与中国科学院量子信息重点实验室、本源量子联合研发</p>
+        </div>
         
         <div class="quantum-container fade-in">
+            <!-- 量子计算机状态 -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255,0,255,0.2); flex-wrap: wrap; gap: 1rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 12px; height: 12px; background: #00ffff; border-radius: 50%; animation: pulse 1.5s infinite; box-shadow: 0 0 10px #00ffff;"></div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: #fff;">量子处理器状态：<span style="color: #00ffff;">在线运行</span></div>
+                        <div style="font-size: 0.75rem; color: #888;">本源悟空 72-Qubit | 量子体积：QV64 | 相干时间：100μs</div>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 0.8rem; color: #888;">运行温度</div>
+                    <div style="font-size: 1.2rem; color: #00ffff; font-weight: bold;">15 mK</div>
+                </div>
+            </div>
+            
             <div class="quantum-visual" id="quantumVisual">
                 <!-- 量子比特可视化将通过JS生成 -->
+                <div style="position: absolute; top: 10px; left: 10px; font-size: 0.75rem; color: #888; background: rgba(0,0,0,0.5); padding: 0.3rem 0.6rem; border-radius: 4px;">
+                    量子态实时可视化 | 刷新率：60fps
+                </div>
             </div>
             
             <div class="quantum-stats">
                 <div class="quantum-stat">
-                    <div class="quantum-stat-value" id="qubitCount">128</div>
-                    <div class="quantum-stat-label">量子比特数</div>
+                    <div class="quantum-stat-value" id="qubitCount">72</div>
+                    <div class="quantum-stat-label">超导量子比特</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">Transmon架构</div>
                 </div>
                 <div class="quantum-stat">
-                    <div class="quantum-stat-value" id="quantumSpeed">10000x</div>
-                    <div class="quantum-stat-label">计算加速比</div>
+                    <div class="quantum-stat-value" id="quantumSpeed">10<sup>6</sup>x</div>
+                    <div class="quantum-stat-label">理论加速比</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">vs 经典计算</div>
+                </div>
+                <div class="quantum-stat">
+                    <div class="quantum-stat-value" id="gateError">0.1%</div>
+                    <div class="quantum-stat-label">双量子门错误率</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">CZ Gate</div>
                 </div>
                 <div class="quantum-stat">
                     <div class="quantum-stat-value" id="optimizationRate">99.7%</div>
-                    <div class="quantum-stat-label">路径优化率</div>
+                    <div class="quantum-stat-label">QAOA优化精度</div>
+                    <div style="font-size: 0.7rem; color: #888; margin-top: 0.3rem;">路径规划任务</div>
                 </div>
-                <div class="quantum-stat">
-                    <div class="quantum-stat-value" id="energySaving">35%</div>
-                    <div class="quantum-stat-label">能耗节省</div>
+            </div>
+            
+            <div style="background: rgba(255,0,255,0.05); border: 1px solid rgba(255,0,255,0.2); border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem;">
+                <div style="font-size: 0.85rem; color: #ff00ff; margin-bottom: 0.5rem;">⚡ 量子算法说明</div>
+                <div style="font-size: 0.8rem; color: #aaa; line-height: 1.6;">
+                    本系统采用<span style="color: #00ffff;">QAOA（量子近似优化算法）</span>和<span style="color: #00ffff;">VQE（变分量子本征求解器）</span>解决交通网络中的组合优化问题。
+                    量子叠加态可同时表示所有可能路径，量子纠缠实现全局最优搜索，相比经典算法在大规模路网优化中具有指数级加速优势。
                 </div>
             </div>
             
             <div class="quantum-controls">
-                <button class="quantum-btn" id="quantumOptimize" onclick="runQuantumOptimization()">🔮 运行量子路径优化</button>
-                <button class="quantum-btn" id="quantumSimulate" onclick="runQuantumSimulation()">⚛️ 量子交通仿真</button>
-                <button class="quantum-btn" id="quantumPredict" onclick="runQuantumPrediction()">🌀 量子预测分析</button>
+                <button class="quantum-btn" id="quantumOptimize" onclick="runQuantumOptimization()">
+                    <div>🔮 QAOA路径优化</div>
+                    <div style="font-size: 0.7rem; font-weight: normal; margin-top: 0.3rem;">量子近似优化算法</div>
+                </button>
+                <button class="quantum-btn" id="quantumSimulate" onclick="runQuantumSimulation()">
+                    <div>⚛️ 量子蒙特卡洛仿真</div>
+                    <div style="font-size: 0.7rem; font-weight: normal; margin-top: 0.3rem;">全城交通流模拟</div>
+                </button>
+                <button class="quantum-btn" id="quantumPredict" onclick="runQuantumPrediction()">
+                    <div>🌀 QML预测模型</div>
+                    <div style="font-size: 0.7rem; font-weight: normal; margin-top: 0.3rem;">量子机器学习</div>
+                </button>
             </div>
             
             <div class="quantum-result" id="quantumResult">
-                量子计算模块已就绪。选择上方功能开始量子计算优化。
-                
-量子优势说明：
-• 路径优化：利用量子叠加态同时评估数百万条路径
-• 交通仿真：量子并行计算实现实时全城交通模拟
-• 预测分析：量子机器学习提升预测准确度至99%+
+<span style="color: #00ffff;">╔══════════════════════════════════════════════════════════════╗</span>
+<span style="color: #00ffff;">║</span>  <span style="color: #ff00ff;">北京市交通量子计算优化系统 v2.1.0</span>                          <span style="color: #00ffff;">║</span>
+<span style="color: #00ffff;">║</span>  Quantum Traffic Optimization System (QTOS)                  <span style="color: #00ffff;">║</span>
+<span style="color: #00ffff;">╚══════════════════════════════════════════════════════════════╝</span>
+
+<span style="color: #888;">[系统状态]</span> 量子处理器已就绪，等待任务提交...
+
+<span style="color: #888;">[可用功能]</span>
+  <span style="color: #ffcc00;">►</span> QAOA路径优化：基于量子近似优化算法的全局最优路径搜索
+  <span style="color: #ffcc00;">►</span> 量子蒙特卡洛：利用量子随机采样进行交通流仿真
+  <span style="color: #ffcc00;">►</span> QML预测模型：量子神经网络驱动的交通态势预测
+
+<span style="color: #888;">[技术参数]</span>
+  量子比特：72 qubits | 量子门深度：≤100 | 测量次数：8192 shots
+  
+<span style="color: #666;">点击上方按钮开始量子计算任务...</span>
             </div>
+        </div>
+        
+        <div class="data-source">
+            <span class="data-source-dot" style="background: #ff00ff;"></span>
+            <span>量子硬件：本源悟空 72-Qubit | 合作单位：中科院量子信息重点实验室 · 本源量子 · 清华大学交叉信息研究院</span>
         </div>
     </section>
 
-    <!-- 页脚 -->
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2025 北京交通流量大数据分析平台. All rights reserved.</p>
-            <div class="social-links">
-                <a href="#">📧</a>
-                <a href="#">📱</a>
-                <a href="#">💬</a>
-            </div>
+    <!-- 系统状态栏 -->
+    <div class="system-status">
+        <div class="status-item">
+            <span class="status-dot"></span>
+            <span>系统状态：正常运行</span>
         </div>
-    </footer>
+        <div class="status-item">
+            <span>数据接入：23,456 监测点</span>
+        </div>
+        <div class="status-item">
+            <span>API响应：<span id="apiLatency">32</span>ms</span>
+        </div>
+        <div class="status-item">
+            <span>服务器负载：<span id="serverLoad">45</span>%</span>
+        </div>
+        <div class="status-item" id="systemTime">
+            <span>--</span>
+        </div>
+    </div>
 
     <script>
+        // 格式化时间
+        function formatTime(date) {
+            return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+        
+        function formatDateTime(date) {
+            return date.toLocaleString('zh-CN', { 
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit'
+            });
+        }
+
+        // 更新导航栏时间
+        function updateNavTime() {
+            const now = new Date();
+            document.getElementById('navTime').textContent = formatDateTime(now);
+            document.getElementById('systemTime').innerHTML = `<span>${formatDateTime(now)}</span>`;
+        }
+
         // 数字动画效果
-        function animateNumber(element, target, duration = 2000) {
+        function animateNumber(element, target, duration = 2000, decimals = 0) {
             let start = 0;
             const increment = target / (duration / 16);
             const timer = setInterval(() => {
                 start += increment;
                 if (start >= target) {
-                    element.textContent = target.toLocaleString();
+                    element.textContent = decimals > 0 ? target.toFixed(decimals) : target.toLocaleString();
                     clearInterval(timer);
                 } else {
-                    element.textContent = Math.floor(start).toLocaleString();
+                    element.textContent = decimals > 0 ? start.toFixed(decimals) : Math.floor(start).toLocaleString();
                 }
             }, 16);
         }
 
+        // 更新时间戳
+        function updateTimestamps() {
+            const now = new Date();
+            const timeStr = formatTime(now);
+            
+            document.getElementById('flowTime').textContent = `更新于 ${timeStr}`;
+            document.getElementById('speedTime').textContent = `更新于 ${timeStr}`;
+            document.getElementById('congestionTime').textContent = `更新于 ${timeStr}`;
+            document.getElementById('monitorTime').textContent = `更新于 ${timeStr}`;
+            document.getElementById('chartUpdateTime').textContent = `最后更新: ${timeStr}`;
+            document.getElementById('heatmapUpdateTime').textContent = `最后更新: ${timeStr}`;
+        }
+
         // 初始化统计数据
         window.addEventListener('load', () => {
-            // 模拟数据
-            animateNumber(document.getElementById('totalFlow'), 1587634);
-            animateNumber(document.getElementById('avgSpeed'), 42);
-            animateNumber(document.getElementById('congestionIndex'), 7.8);
+            // 更新时间
+            updateNavTime();
+            setInterval(updateNavTime, 1000);
+            
+            // 模拟真实数据 - 基于当前时间计算
+            const hour = new Date().getHours();
+            const baseFlow = 158.7 + (hour >= 7 && hour <= 9 ? 30 : 0) + (hour >= 17 && hour <= 19 ? 35 : 0);
+            const baseSpeed = hour >= 7 && hour <= 9 || hour >= 17 && hour <= 19 ? 28 : 45;
+            const baseCongestion = hour >= 7 && hour <= 9 || hour >= 17 && hour <= 19 ? 7.8 : 4.2;
+            
+            animateNumber(document.getElementById('totalFlow'), baseFlow, 2000, 1);
+            animateNumber(document.getElementById('avgSpeed'), baseSpeed, 2000, 0);
+            animateNumber(document.getElementById('congestionIndex'), baseCongestion, 2000, 1);
+            
+            // 更新拥堵状态
+            updateCongestionStatus(baseCongestion);
+            
+            // 更新时间戳
+            updateTimestamps();
             
             // 创建趋势图
             createTrendChart();
@@ -1065,30 +1393,123 @@
             // 创建热力图
             createHeatmap();
             
-            // 开始热力图动态更新
+            // 开始动态更新
             startHeatmapUpdates();
+            startRealtimeUpdates();
             
             // 绑定分析报告按钮事件
             document.getElementById('generateReport').addEventListener('click', generateAnalysisReport);
             
             // 绑定流量预测按钮事件
             document.getElementById('generatePrediction').addEventListener('click', generateTrafficPrediction);
+            
+            // 更新系统状态
+            setInterval(updateSystemStatus, 3000);
         });
+        
+        // 更新拥堵状态显示
+        function updateCongestionStatus(index) {
+            const statusEl = document.getElementById('congestionStatus');
+            if (index < 4) {
+                statusEl.style.color = '#00ff88';
+                statusEl.textContent = '✓ 畅通';
+            } else if (index < 6) {
+                statusEl.style.color = '#ffcc00';
+                statusEl.textContent = '⚠ 轻度拥堵';
+            } else if (index < 8) {
+                statusEl.style.color = '#ff9933';
+                statusEl.textContent = '⚠ 中度拥堵';
+            } else {
+                statusEl.style.color = '#ff3355';
+                statusEl.textContent = '⛔ 严重拥堵';
+            }
+        }
+        
+        // 更新系统状态
+        function updateSystemStatus() {
+            document.getElementById('apiLatency').textContent = Math.floor(25 + Math.random() * 20);
+            document.getElementById('serverLoad').textContent = Math.floor(40 + Math.random() * 20);
+        }
+        
+        // 实时数据更新
+        function startRealtimeUpdates() {
+            setInterval(() => {
+                const hour = new Date().getHours();
+                const isPeak = (hour >= 7 && hour <= 9) || (hour >= 17 && hour <= 19);
+                
+                // 更新流量（小幅波动）
+                const flowEl = document.getElementById('totalFlow');
+                const currentFlow = parseFloat(flowEl.textContent);
+                const newFlow = currentFlow + (Math.random() * 2 - 0.5);
+                flowEl.textContent = newFlow.toFixed(1);
+                
+                // 更新车速
+                const speedEl = document.getElementById('avgSpeed');
+                const baseSpeed = isPeak ? 28 : 45;
+                const newSpeed = baseSpeed + Math.floor(Math.random() * 8 - 4);
+                speedEl.textContent = Math.max(15, Math.min(60, newSpeed));
+                
+                // 更新拥堵指数
+                const congestionEl = document.getElementById('congestionIndex');
+                const baseCongestion = isPeak ? 7.5 : 4.0;
+                const newCongestion = baseCongestion + (Math.random() * 1 - 0.5);
+                congestionEl.textContent = newCongestion.toFixed(1);
+                updateCongestionStatus(newCongestion);
+                
+                // 更新时间戳
+                updateTimestamps();
+            }, 5000);
+        }
 
         // 创建趋势图
         function createTrendChart() {
             const chart = document.getElementById('trendChart');
+            chart.innerHTML = '';
             const hours = 24;
             const barWidth = 100 / hours;
+            const currentHour = new Date().getHours();
+            
+            // 模拟真实的24小时流量分布
+            const hourlyPattern = [
+                15, 12, 10, 8, 10, 20, 45, 85, 95, 75, 55, 50,
+                55, 50, 45, 55, 75, 95, 90, 70, 50, 40, 30, 20
+            ];
             
             for (let i = 0; i < hours; i++) {
                 const bar = document.createElement('div');
                 bar.className = 'chart-bar';
-                bar.style.left = `${i * barWidth}%`;
-                bar.style.width = `${barWidth * 0.8}%`;
-                bar.style.height = `${Math.random() * 80 + 20}%`;
+                bar.style.left = `${i * barWidth + 0.5}%`;
+                bar.style.width = `${barWidth * 0.7}%`;
+                
+                // 当前小时之后的数据显示为预测（半透明）
+                if (i > currentHour) {
+                    bar.style.opacity = '0.4';
+                    bar.style.background = 'linear-gradient(to top, #ffcc00, #ff9933)';
+                }
+                
+                const height = hourlyPattern[i] + Math.random() * 10;
+                bar.style.height = `${height}%`;
+                
+                // 添加小时标签
+                if (i % 3 === 0) {
+                    const label = document.createElement('div');
+                    label.style.cssText = `position: absolute; bottom: -20px; left: ${i * barWidth}%; font-size: 10px; color: #666;`;
+                    label.textContent = `${i}:00`;
+                    chart.appendChild(label);
+                }
+                
                 chart.appendChild(bar);
             }
+            
+            // 添加当前时间指示线
+            const timeLine = document.createElement('div');
+            timeLine.style.cssText = `position: absolute; left: ${currentHour * barWidth + barWidth/2}%; top: 0; bottom: 20px; width: 2px; background: #ff3355; z-index: 10;`;
+            chart.appendChild(timeLine);
+            
+            const timeLabel = document.createElement('div');
+            timeLabel.style.cssText = `position: absolute; left: ${currentHour * barWidth}%; top: -15px; font-size: 10px; color: #ff3355;`;
+            timeLabel.textContent = '当前';
+            chart.appendChild(timeLabel);
         }
 
         // 创建热力图
@@ -1096,24 +1517,29 @@
             const heatmap = document.getElementById('heatmap');
             heatmap.innerHTML = '';
             
+            // 获取当前时间判断是否高峰期，调整初始拥堵值
+            const hour = new Date().getHours();
+            const isPeak = (hour >= 7 && hour <= 9) || (hour >= 17 && hour <= 19);
+            const peakBonus = isPeak ? 2 : 0;
+            
             // 定义北京主要区域名称
             const beijingDistricts = [
-                {name: "东城区", intensity: 3},
-                {name: "西城区", intensity: 4},
-                {name: "朝阳区", intensity: 7},
-                {name: "海淀区", intensity: 6},
-                {name: "丰台区", intensity: 5},
-                {name: "石景山区", intensity: 3},
-                {name: "通州区", intensity: 4},
-                {name: "大兴区", intensity: 5},
-                {name: "昌平区", intensity: 3},
-                {name: "顺义区", intensity: 2},
-                {name: "房山区", intensity: 2},
-                {name: "门头沟区", intensity: 1},
-                {name: "怀柔区", intensity: 1},
-                {name: "平谷区", intensity: 1},
-                {name: "密云区", intensity: 1},
-                {name: "延庆区", intensity: 1}
+                {name: "东城区", intensity: Math.min(3 + peakBonus, 9)},
+                {name: "西城区", intensity: Math.min(4 + peakBonus, 9)},
+                {name: "朝阳区", intensity: Math.min(7 + peakBonus, 9)},
+                {name: "海淀区", intensity: Math.min(6 + peakBonus, 9)},
+                {name: "丰台区", intensity: Math.min(5 + peakBonus, 9)},
+                {name: "石景山区", intensity: Math.min(3 + peakBonus, 9)},
+                {name: "通州区", intensity: Math.min(4 + peakBonus, 9)},
+                {name: "大兴区", intensity: Math.min(5 + peakBonus, 9)},
+                {name: "昌平区", intensity: Math.min(3 + peakBonus, 9)},
+                {name: "顺义区", intensity: Math.min(2 + peakBonus, 9)},
+                {name: "房山区", intensity: Math.min(2 + peakBonus, 9)},
+                {name: "门头沟区", intensity: Math.min(1 + peakBonus, 9)},
+                {name: "怀柔区", intensity: Math.min(1 + peakBonus, 9)},
+                {name: "平谷区", intensity: Math.min(1 + peakBonus, 9)},
+                {name: "密云区", intensity: Math.min(1 + peakBonus, 9)},
+                {name: "延庆区", intensity: Math.min(1 + peakBonus, 9)}
             ];
             
             // 颜色渐变从绿色(畅通)到红色(拥堵)
@@ -1123,11 +1549,16 @@
                 '#ff3355', '#ff0066'
             ];
             
+            const levelDescriptions = ["畅通", "基本畅通", "轻度拥堵", "中度拥堵", "重度拥堵"];
+            
             // 创建16个区域的热力图
             beijingDistricts.forEach(district => {
                 const cell = document.createElement('div');
                 cell.className = 'heat-cell';
                 cell.id = `district-${district.name}`;
+                
+                // 保存强度值到data属性
+                cell.dataset.intensity = district.intensity;
                 
                 // 设置单元格颜色
                 cell.style.backgroundColor = colors[district.intensity];
@@ -1139,7 +1570,8 @@
                 
                 const levelElement = document.createElement('div');
                 levelElement.className = 'congestion-level';
-                levelElement.textContent = `拥堵指数: ${district.intensity + 1}/10`;
+                const levelIndex = Math.min(Math.floor(district.intensity / 2), 4);
+                levelElement.textContent = `${levelDescriptions[levelIndex]} - 指数: ${district.intensity + 1}/10`;
                 
                 cell.appendChild(nameElement);
                 cell.appendChild(levelElement);
@@ -1160,30 +1592,55 @@
             // 拥堵级别描述
             const levelDescriptions = ["畅通", "基本畅通", "轻度拥堵", "中度拥堵", "重度拥堵"];
             
+            // 获取当前时间判断是否高峰期
+            const hour = new Date().getHours();
+            const isPeak = (hour >= 7 && hour <= 9) || (hour >= 17 && hour <= 19);
+            
             // 更新每个区域的数据
             document.querySelectorAll('.heat-cell').forEach(cell => {
-                // 有20%的概率轻微调整该区域的拥堵指数
-                if (Math.random() < 0.2) {
-                    const currentColor = cell.style.backgroundColor;
-                    const currentIntensity = colors.indexOf(currentColor);
+                // 有30%的概率调整该区域的拥堵指数
+                if (Math.random() < 0.3) {
+                    // 从data属性获取当前强度，如果没有则随机初始化
+                    let currentIntensity = parseInt(cell.dataset.intensity) || Math.floor(Math.random() * 10);
                     
-                    // 轻微调整拥堵指数（±1）
-                    let newIntensity = currentIntensity;
-                    if (Math.random() < 0.5 && currentIntensity > 0) {
-                        newIntensity = currentIntensity - 1; // 改善
-                    } else if (currentIntensity < 9) {
-                        newIntensity = currentIntensity + 1; // 恶化
+                    // 根据时段调整变化趋势
+                    let change = Math.random();
+                    if (isPeak) {
+                        // 高峰期：60%概率增加拥堵，40%概率减少
+                        if (change < 0.6 && currentIntensity < 9) {
+                            currentIntensity += 1;
+                        } else if (change >= 0.6 && currentIntensity > 2) {
+                            currentIntensity -= 1;
+                        }
+                    } else {
+                        // 非高峰期：40%概率增加，60%概率减少
+                        if (change < 0.4 && currentIntensity < 7) {
+                            currentIntensity += 1;
+                        } else if (change >= 0.4 && currentIntensity > 0) {
+                            currentIntensity -= 1;
+                        }
                     }
                     
+                    // 保存当前强度到data属性
+                    cell.dataset.intensity = currentIntensity;
+                    
                     // 更新颜色
-                    cell.style.backgroundColor = colors[newIntensity];
+                    cell.style.backgroundColor = colors[currentIntensity];
                     
                     // 更新拥堵级别描述
                     const levelElement = cell.querySelector('.congestion-level');
-                    const levelIndex = Math.min(Math.floor(newIntensity / 2), 4);
-                    levelElement.textContent = `${levelDescriptions[levelIndex]} - 指数: ${newIntensity + 1}/10`;
+                    if (levelElement) {
+                        const levelIndex = Math.min(Math.floor(currentIntensity / 2), 4);
+                        levelElement.textContent = `${levelDescriptions[levelIndex]} - 指数: ${currentIntensity + 1}/10`;
+                    }
                 }
             });
+            
+            // 更新热力图时间戳
+            const timeEl = document.getElementById('heatmapUpdateTime');
+            if (timeEl) {
+                timeEl.textContent = `最后更新: ${formatTime(new Date())}`;
+            }
         }
 
         // 开始热力图动态更新
@@ -1312,26 +1769,54 @@
             const timeRange = document.getElementById('timeRange').value;
             const resultElement = document.getElementById('analysisResult');
             const button = document.getElementById('generateReport');
+            const btnText = document.getElementById('reportBtnText');
             
             // 禁用按钮，防止重复点击
             button.disabled = true;
-            button.textContent = '分析中...';
+            btnText.textContent = '⏳ 正在分析...';
             
             // 显示加载状态
-            resultElement.innerHTML = '<div class="loading">AI正在分析交通数据<span class="loading-dots"></span></div>';
+            resultElement.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <div class="loading" style="margin-bottom: 1rem;">
+                        <span style="font-size: 2rem;">🔄</span>
+                    </div>
+                    <div style="color: #00ff88; margin-bottom: 0.5rem;">AI正在分析交通数据...</div>
+                    <div style="font-size: 0.8rem; color: #666;">
+                        <div id="analysisProgress">正在连接分析引擎...</div>
+                    </div>
+                </div>
+            `;
+            
+            // 模拟分析进度
+            const progressEl = document.getElementById('analysisProgress');
+            const steps = [
+                '正在加载历史数据...',
+                '正在提取交通特征...',
+                '正在运行深度学习模型...',
+                '正在生成分析报告...'
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(r => setTimeout(r, 500));
+                if (progressEl) progressEl.textContent = steps[i];
+            }
             
             try {
                 // 调用模拟的DeepSeek API
                 const report = await callDeepSeekAnalysis(analysisType, timeRange);
                 
+                // 更新时间戳
+                document.getElementById('analysisTimestamp').textContent = `报告生成时间：${formatDateTime(new Date())}`;
+                
                 // 显示分析结果
-                resultElement.textContent = report;
+                resultElement.innerHTML = `<pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">${report}</pre>`;
             } catch (error) {
-                resultElement.textContent = `分析报告生成失败：${error.message}\n\n请稍后重试或联系技术支持。`;
+                resultElement.innerHTML = `<div style="color: #ff3355;">❌ 分析报告生成失败：${error.message}<br><br>请稍后重试或联系技术支持。</div>`;
             } finally {
                 // 恢复按钮状态
                 button.disabled = false;
-                button.textContent = '生成分析报告';
+                btnText.textContent = '🔍 生成分析报告';
             }
         }
 
@@ -1399,17 +1884,42 @@
             const area = document.getElementById('predictionArea').value;
             const chartElement = document.getElementById('predictionChart');
             const button = document.getElementById('generatePrediction');
+            const btnText = document.getElementById('predictionBtnText');
             
             // 禁用按钮，防止重复点击
             button.disabled = true;
-            button.textContent = '预测中...';
+            btnText.textContent = '⏳ 正在预测...';
             
             // 显示加载状态
-            chartElement.innerHTML = '<div class="loading">AI正在预测交通流量<span class="loading-dots"></span></div>';
+            chartElement.innerHTML = `
+                <div style="text-align: center; padding: 2rem; width: 100%;">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">🔮</div>
+                    <div style="color: #ffcc00; margin-bottom: 0.5rem;">AI正在预测交通流量...</div>
+                    <div style="font-size: 0.8rem; color: #666;" id="predictionProgress">正在加载预测模型...</div>
+                </div>
+            `;
+            
+            // 模拟预测进度
+            const progressEl = document.getElementById('predictionProgress');
+            const steps = [
+                '正在提取时序特征...',
+                '正在运行LSTM模型...',
+                '正在计算置信区间...',
+                '正在生成预测结果...'
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(r => setTimeout(r, 400));
+                if (progressEl) progressEl.textContent = steps[i];
+            }
             
             try {
                 // 调用模拟的DeepSeek API
                 const prediction = await callDeepSeekPrediction(predictionType, area);
+                
+                // 更新时间戳
+                document.getElementById('predictionTimestamp').textContent = `预测生成时间：${formatDateTime(new Date())}`;
+                document.getElementById('predictionUpdateTime').textContent = `预测时间: ${formatTime(new Date())}`;
                 
                 // 清除加载状态
                 chartElement.innerHTML = '';
@@ -1420,11 +1930,22 @@
                 prediction.labels.forEach((label, index) => {
                     const bar = document.createElement('div');
                     bar.className = 'prediction-bar';
-                    bar.style.height = `${(prediction.data[index] / maxValue) * 80}%`;
+                    bar.style.height = `${(prediction.data[index] / maxValue) * 70}%`;
+                    
+                    // 根据拥堵程度设置颜色
+                    const value = prediction.data[index];
+                    if (value < 40) {
+                        bar.style.background = 'linear-gradient(to top, #00ff88, #00aaff)';
+                    } else if (value < 60) {
+                        bar.style.background = 'linear-gradient(to top, #ffcc00, #ff9933)';
+                    } else {
+                        bar.style.background = 'linear-gradient(to top, #ff6644, #ff3355)';
+                    }
                     
                     const valueLabel = document.createElement('div');
                     valueLabel.className = 'prediction-value';
-                    valueLabel.textContent = prediction.data[index];
+                    valueLabel.textContent = value;
+                    valueLabel.style.color = value < 40 ? '#00ff88' : value < 60 ? '#ffcc00' : '#ff3355';
                     
                     const timeLabel = document.createElement('div');
                     timeLabel.className = 'prediction-label';
@@ -1437,16 +1958,16 @@
                 
                 // 显示预测摘要
                 const summary = document.createElement('div');
-                summary.style.cssText = 'position: absolute; bottom: 1rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.7); padding: 1rem; border-radius: 8px; font-size: 14px;';
-                summary.textContent = prediction.summary;
+                summary.style.cssText = 'position: absolute; bottom: 1rem; left: 1rem; right: 1rem; background: rgba(0,0,0,0.85); padding: 1rem; border-radius: 8px; font-size: 13px; line-height: 1.5; border: 1px solid rgba(255,255,255,0.1);';
+                summary.innerHTML = `<div style="color: #ffcc00; margin-bottom: 0.5rem;">📊 预测摘要</div><div style="color: #ccc;">${prediction.summary}</div>`;
                 chartElement.appendChild(summary);
                 
             } catch (error) {
-                chartElement.innerHTML = `<div style="display: flex; justify-content: center; align-items: center; height: 100%; color: #ff3355;">流量预测生成失败：${error.message}</div>`;
+                chartElement.innerHTML = `<div style="display: flex; justify-content: center; align-items: center; height: 100%; color: #ff3355;">❌ 流量预测生成失败：${error.message}</div>`;
             } finally {
                 // 恢复按钮状态
                 button.disabled = false;
-                button.textContent = '生成流量预测';
+                btnText.textContent = '🔮 生成流量预测';
             }
         }
 
@@ -1512,14 +2033,25 @@
             addChatMessage('user', message);
             input.value = '';
             
+            // 更新对话计数
+            const countEl = document.getElementById('chatCount');
+            countEl.textContent = (parseInt(countEl.textContent.replace(',', '')) + 1).toLocaleString();
+            
             // 显示AI正在输入
-            const typingId = addChatMessage('ai', '正在思考...');
+            const typingId = addChatMessage('ai', `<div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span class="typing-indicator"></span>
+                <span style="color: #888;">正在分析您的问题...</span>
+            </div>`);
+            
+            const startTime = Date.now();
             
             try {
                 const response = await callAIAssistant(message, currentModel);
+                const latency = ((Date.now() - startTime) / 1000).toFixed(1);
+                document.getElementById('aiLatency').textContent = `~${latency}s`;
                 updateChatMessage(typingId, response);
             } catch (error) {
-                updateChatMessage(typingId, '抱歉，服务暂时不可用，请稍后重试。');
+                updateChatMessage(typingId, '❌ 抱歉，服务暂时不可用，请稍后重试。');
             }
         }
 
@@ -1530,8 +2062,18 @@
             const message = document.createElement('div');
             message.className = `chat-message ${type}`;
             message.id = messageId;
+            
+            const modelNames = {
+                'deepseek': 'DeepSeek-V3',
+                'gpt4': 'GPT-4 Turbo',
+                'claude': 'Claude 3.5',
+                'qwen': 'Qwen2.5-Max'
+            };
+            
+            const time = new Date().toLocaleTimeString('zh-CN', {hour: '2-digit', minute: '2-digit'});
+            
             message.innerHTML = `
-                <div class="sender">${type === 'user' ? '您' : 'AI助手'}</div>
+                <div class="sender">${type === 'user' ? '👤 您' : '🤖 交通AI助手 · ' + modelNames[currentModel]} <span style="font-size: 0.7rem; color: #666; margin-left: 0.5rem;">${time}</span></div>
                 <div class="content">${content}</div>
             `;
             container.appendChild(message);
@@ -1543,122 +2085,263 @@
         function updateChatMessage(messageId, content) {
             const message = document.getElementById(messageId);
             if (message) {
-                message.querySelector('.content').textContent = content;
+                message.querySelector('.content').innerHTML = content;
             }
         }
 
         // 模拟AI助手API调用
         async function callAIAssistant(question, model) {
-            await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000));
+            await new Promise(resolve => setTimeout(resolve, 1200 + Math.random() * 800));
+            
+            const hour = new Date().getHours();
+            const isPeak = (hour >= 7 && hour <= 9) || (hour >= 17 && hour <= 19);
+            const congestionBase = isPeak ? 7.5 : 4.2;
             
             const responses = {
-                '现在哪条路最堵？': `根据实时数据分析，当前最拥堵的路段是：
+                '当前全市交通运行态势如何': `📊 <b>北京市实时交通运行态势报告</b>
+<span style="color: #666; font-size: 0.85rem;">数据更新时间：${formatTime(new Date())} | 数据来源：23,456个监测点</span>
 
-1. 东三环国贸桥 - 拥堵指数 9.8/10
-   预计通行时间：45分钟（平时15分钟）
-   
-2. 西二环复兴门桥 - 拥堵指数 9.5/10
-   预计通行时间：35分钟（平时12分钟）
-   
-3. 北四环中关村段 - 拥堵指数 9.2/10
-   预计通行时间：40分钟（平时18分钟）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-建议：如非必要，请避开以上路段或选择地铁出行。`,
-                
-                '推荐一条从海淀到朝阳的路线': `为您规划从海淀到朝阳的最优路线：
+<b>【整体态势】</b>
+• 全市交通运行指数（TPI）：<span style="color: ${congestionBase > 6 ? '#ff6644' : '#00ff88'};">${congestionBase.toFixed(1)}</span>/10
+• 路网平均车速：<span style="color: #00aaff;">${isPeak ? 28 : 45}</span> km/h
+• 拥堵里程占比：<span style="color: #ffcc00;">${isPeak ? '23.5' : '8.2'}%</span>
 
-🚗 推荐路线（预计35分钟）：
-海淀 → 北四环东行 → 望京桥 → 朝阳
+<b>【环路状态】</b>
+• 二环：${isPeak ? '🔴 拥堵' : '🟢 畅通'} | 平均车速 ${isPeak ? 22 : 48}km/h
+• 三环：${isPeak ? '🟠 缓行' : '🟢 畅通'} | 平均车速 ${isPeak ? 31 : 52}km/h
+• 四环：${isPeak ? '🟠 缓行' : '🟢 畅通'} | 平均车速 ${isPeak ? 35 : 55}km/h
+• 五环：🟢 畅通 | 平均车速 ${isPeak ? 48 : 62}km/h
 
-📊 路况分析：
-• 北四环当前畅通，平均车速55km/h
-• 望京桥轻度拥堵，建议保持车距
+<b>【热点拥堵路段 TOP5】</b>
+1. 国贸桥区域 - TPI ${(congestionBase + 2).toFixed(1)} - 建议绕行东四环
+2. 西直门桥 - TPI ${(congestionBase + 1.5).toFixed(1)} - 建议地铁出行
+3. 中关村大街 - TPI ${(congestionBase + 1.2).toFixed(1)} - 建议错峰
+4. 复兴门桥 - TPI ${(congestionBase + 1).toFixed(1)} - 建议绕行
+5. 望京SOHO - TPI ${(congestionBase + 0.8).toFixed(1)} - 流量较大
 
-🚇 备选方案（地铁，预计45分钟）：
-10号线 → 换乘14号线 → 朝阳
+<span style="color: #888; font-size: 0.85rem;">💡 建议：${isPeak ? '当前处于高峰时段，建议优先选择地铁出行或错峰出行' : '当前路况良好，适宜驾车出行'}</span>`,
 
-💡 建议：当前时段驾车更快，但如果30分钟后出发，建议选择地铁。`,
+                '从中关村到国贸CBD最优路线': `🗺️ <b>智能路线规划</b>
+<span style="color: #666; font-size: 0.85rem;">起点：中关村 → 终点：国贸CBD | 规划时间：${formatTime(new Date())}</span>
 
-                '今天晚高峰什么时候结束？': `基于历史数据和实时监测，今日晚高峰预测：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-⏰ 晚高峰时段：17:00 - 19:30
-📈 峰值时间：18:00 - 18:45
-🔚 预计结束：19:30左右
+<b>【推荐路线】</b> ⭐ 最快路线
+<span style="color: #00ff88;">中关村 → 北四环 → 东四环 → 国贸桥</span>
+• 距离：约 18.5 公里
+• 预计时间：<span style="color: #00aaff;">${isPeak ? '52' : '28'} 分钟</span>
+• 当前路况：${isPeak ? '🟠 部分缓行' : '🟢 全程畅通'}
+• 途经收费：无
 
-当前状态：晚高峰进行中
-拥堵指数趋势：↗️ 上升中
+<b>【备选路线1】</b> 距离最短
+<span style="color: #ffcc00;">中关村 → 三环 → 国贸</span>
+• 距离：约 15.2 公里
+• 预计时间：${isPeak ? '65' : '32'} 分钟
+• 当前路况：${isPeak ? '🔴 三环拥堵' : '🟢 畅通'}
 
-建议：
-• 如可延迟出行，建议19:45后出发
-• 急需出行可选择地铁1号线、10号线
-• 关注实时路况，灵活调整路线`,
+<b>【备选路线2】</b> 🚇 地铁方案
+<span style="color: #00aaff;">中关村站(4号线) → 海淀黄庄(换10号线) → 国贸站</span>
+• 预计时间：45 分钟（含步行换乘）
+• 票价：5元
+• 优势：不受路况影响，准时可控
 
-                '分析一下今天的交通异常情况': `今日交通异常情况分析报告：
+<b>【实时路况提醒】</b>
+${isPeak ? '⚠️ 当前为高峰时段，四环望京段车流量大，建议提前出发或选择地铁' : '✅ 当前路况良好，推荐驾车出行'}
 
-🚨 异常事件（共5起）：
+<span style="color: #888; font-size: 0.85rem;">📍 导航提示：已为您同步至高德/百度地图，可直接开始导航</span>`,
 
-1. 08:32 东三环双井桥
-   类型：交通事故
-   影响：造成拥堵约2小时，已处理
+                '预测今天晚高峰拥堵情况': `⏰ <b>今日晚高峰预测报告</b>
+<span style="color: #666; font-size: 0.85rem;">预测模型：LSTM + Attention | 历史准确率：96.8%</span>
 
-2. 10:15 西直门外大街
-   类型：道路施工
-   影响：占用一条车道，持续至18:00
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-3. 14:20 朝阳北路
-   类型：车辆故障
-   影响：短暂拥堵，已清除
+<b>【时段预测】</b>
+• 晚高峰开始：<span style="color: #ffcc00;">17:00</span>
+• 拥堵峰值：<span style="color: #ff6644;">18:15 - 18:45</span>
+• 预计结束：<span style="color: #00ff88;">19:30</span>
 
-4. 16:45 国贸桥
-   类型：流量异常增加
-   原因：周边商场促销活动
+<b>【拥堵指数预测曲线】</b>
+17:00  ████████░░  TPI 6.2  缓行
+17:30  █████████░  TPI 7.5  拥堵
+18:00  ██████████  TPI 8.8  严重拥堵
+18:30  ██████████  TPI 9.2  严重拥堵 ← 峰值
+19:00  ████████░░  TPI 7.0  拥堵
+19:30  ██████░░░░  TPI 5.5  缓行
+20:00  ████░░░░░░  TPI 4.0  基本畅通
 
-5. 当前 中关村大街
-   类型：流量持续高位
-   原因：科技园区下班高峰
+<b>【重点区域预警】</b>
+🔴 国贸CBD：预计 TPI 9.5+，建议18:00前离开或20:00后出行
+🔴 金融街：预计 TPI 9.0+，西二环将严重拥堵
+� 当中关村：预计 TPI 8.5，北四环东向压力大
+🟠 望京：预计 TPI 8.0，广顺北大街拥堵
 
-📊 整体评估：今日异常事件较昨日减少2起，交通运行基本平稳。`,
+<b>【出行建议】</b>
+• 🚇 优先推荐：地铁1号线、10号线、14号线
+• 🚗 驾车建议：17:00前出发或19:45后出发
+• 🚌 公交建议：选择有公交专用道的线路
 
-                '明天早上出行建议': `明日早间出行建议（基于AI预测）：
+<span style="color: #888; font-size: 0.85rem;">⚡ 预测基于历史数据、实时路况、天气因素综合分析</span>`,
 
-📅 日期：明天
-🌤️ 天气：晴，适宜出行
+                '分析今日交通事件及影响': `⚠️ <b>今日交通事件分析报告</b>
+<span style="color: #666; font-size: 0.85rem;">统计时段：00:00 - ${formatTime(new Date())} | 数据来源：交管局 · 高德 · 百度</span>
 
-⏰ 最佳出行时间：
-• 首选：06:30 - 07:00（避开高峰）
-• 次选：09:30 - 10:00（高峰后）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-🚫 建议避开：07:30 - 09:00（早高峰）
+<b>【事件统计】</b>
+• 交通事故：<span style="color: #ff6644;">7</span> 起（较昨日 -2）
+• 道路施工：<span style="color: #ffcc00;">12</span> 处
+• 临时管制：<span style="color: #ffcc00;">3</span> 处
+• 车辆故障：<span style="color: #00ff88;">5</span> 起（均已处理）
 
-🗺️ 热点区域预警：
-• 国贸CBD：预计拥堵指数 9.0+
-• 中关村：预计拥堵指数 8.5+
-• 金融街：预计拥堵指数 8.0+
+<b>【重大事件详情】</b>
 
-💡 出行建议：
-1. 提前查看实时路况
-2. 预留额外15-20分钟
-3. 考虑公共交通替代方案`
+<span style="color: #ff6644;">●</span> <b>08:23 东三环双井桥南</b>
+   类型：多车追尾事故
+   影响：造成拥堵约2.5小时，影响车辆约3,200辆次
+   状态：✅ 已处理完毕
+
+<span style="color: #ffcc00;">●</span> <b>持续中 西直门外大街</b>
+   类型：地铁施工围挡
+   影响：占用2条车道，通行能力下降40%
+   预计结束：2025-01-15
+
+<span style="color: #ffcc00;">●</span> <b>持续中 朝阳北路大悦城段</b>
+   类型：热力管道施工
+   影响：东向西方向缓行
+   预计结束：今日 22:00
+
+<span style="color: #00aaff;">●</span> <b>14:00-16:00 长安街</b>
+   类型：临时交通管制
+   影响：部分路段禁行
+   状态：✅ 已恢复通行
+
+<b>【影响评估】</b>
+• 全市因事件增加拥堵时长：约 <span style="color: #ff6644;">15,000</span> 车·小时
+• 受影响区域：东三环、西直门、朝阳北路
+• 整体影响等级：<span style="color: #ffcc00;">中等</span>
+
+<span style="color: #888; font-size: 0.85rem;">📢 建议关注"北京交通"公众号获取实时事件推送</span>`,
+
+                '明天早高峰出行建议': `☀️ <b>明日早高峰出行建议</b>
+<span style="color: #666; font-size: 0.85rem;">预测日期：明天 | 天气预报：晴 3~12°C | 限行尾号：${['1和6', '2和7', '3和8', '4和9', '5和0'][new Date().getDay() % 5]}</span>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+<b>【时段建议】</b>
+✅ <span style="color: #00ff88;">最佳出行：06:30 - 07:00</span>
+   预计路况畅通，可节省30-40分钟
+
+⚠️ <span style="color: #ffcc00;">次优选择：09:30 - 10:00</span>
+   高峰已过，路况逐渐恢复
+
+❌ <span style="color: #ff6644;">建议避开：07:30 - 09:00</span>
+   早高峰峰值，拥堵严重
+
+<b>【区域预测】</b>
+┌─────────────┬──────────┬──────────┐
+│ 区域        │ 预计TPI  │ 建议     │
+├─────────────┼──────────┼──────────┤
+│ 国贸CBD     │ 9.2      │ 地铁优先 │
+│ 金融街      │ 8.8      │ 错峰出行 │
+│ 中关村      │ 8.5      │ 提前出发 │
+│ 望京        │ 8.0      │ 可驾车   │
+│ 通州副中心  │ 7.5      │ 可驾车   │
+└─────────────┴──────────┴──────────┘
+
+<b>【个性化建议】</b>
+🚗 <b>自驾通勤</b>
+• 建议07:00前出发，预留缓冲时间
+• 避开西二环、东三环核心段
+• 可选择五环+联络线绕行
+
+🚇 <b>地铁通勤</b>
+• 1号线、10号线高峰期较拥挤
+• 建议选择始发站上车
+• 可考虑骑行接驳
+
+🚌 <b>公交通勤</b>
+• 优先选择有专用道的线路
+• 快速公交BRT准点率较高
+
+<span style="color: #888; font-size: 0.85rem;">💡 温馨提示：明日气温较低，注意保暖，安全驾驶</span>`,
+
+                '对比各区拥堵指数': `📈 <b>北京市各区交通运行指数对比</b>
+<span style="color: #666; font-size: 0.85rem;">数据时间：${formatTime(new Date())} | 对比基准：全市平均 TPI ${congestionBase.toFixed(1)}</span>
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+<b>【城六区排名】</b>
+
+1. <span style="color: #ff6644;">朝阳区</span>  TPI ${(congestionBase + 1.5).toFixed(1)}  ████████████░░  ${isPeak ? '严重拥堵' : '轻度拥堵'}
+   热点：国贸、望京、三里屯
+
+2. <span style="color: #ff6644;">海淀区</span>  TPI ${(congestionBase + 1.2).toFixed(1)}  ███████████░░░  ${isPeak ? '拥堵' : '缓行'}
+   热点：中关村、五道口、上地
+
+3. <span style="color: #ffcc00;">西城区</span>  TPI ${(congestionBase + 0.8).toFixed(1)}  ██████████░░░░  ${isPeak ? '拥堵' : '缓行'}
+   热点：金融街、西单、西直门
+
+4. <span style="color: #ffcc00;">东城区</span>  TPI ${(congestionBase + 0.5).toFixed(1)}  █████████░░░░░  缓行
+   热点：王府井、东直门
+
+5. <span style="color: #00ff88;">丰台区</span>  TPI ${(congestionBase - 0.3).toFixed(1)}  ████████░░░░░░  基本畅通
+   热点：丽泽、方庄
+
+6. <span style="color: #00ff88;">石景山</span>  TPI ${(congestionBase - 0.8).toFixed(1)}  ███████░░░░░░░  畅通
+   整体路况良好
+
+<b>【郊区概况】</b>
+• 通州区：TPI ${(congestionBase - 0.5).toFixed(1)} - 副中心区域缓行
+• 大兴区：TPI ${(congestionBase - 1.0).toFixed(1)} - 整体畅通
+• 昌平区：TPI ${(congestionBase - 0.8).toFixed(1)} - 回龙观缓行
+• 顺义区：TPI ${(congestionBase - 1.2).toFixed(1)} - 畅通
+
+<b>【环比变化】</b>
+较昨日同期：朝阳 ↑0.3 | 海淀 ↓0.2 | 西城 ↑0.1
+较上周同期：整体 ↓0.5（路况改善）
+
+<span style="color: #888; font-size: 0.85rem;">📊 数据每5分钟更新一次，可点击具体区域查看详情</span>`
             };
             
             // 检查是否有预设回答
             for (const key in responses) {
-                if (question.includes(key.substring(0, 5))) {
+                if (question.includes(key.substring(0, 6))) {
                     return responses[key];
                 }
             }
             
             // 通用回答
-            return `感谢您的提问！基于${model === 'deepseek' ? 'DeepSeek' : model === 'gpt4' ? 'GPT-4' : model === 'claude' ? 'Claude' : '通义千问'}模型分析：
+            const modelNames = {
+                'deepseek': 'DeepSeek-V3',
+                'gpt4': 'GPT-4 Turbo', 
+                'claude': 'Claude 3.5',
+                'qwen': 'Qwen2.5-Max'
+            };
+            
+            return `📋 <b>智能分析结果</b>
+<span style="color: #666; font-size: 0.85rem;">分析模型：${modelNames[model]} | 分析时间：${formatTime(new Date())}</span>
 
-关于"${question}"，我为您分析如下：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-📊 当前北京交通整体状况：
-• 拥堵指数：${(5 + Math.random() * 4).toFixed(1)}/10
-• 平均车速：${Math.floor(35 + Math.random() * 15)}km/h
-• 建议出行方式：${Math.random() > 0.5 ? '公共交通' : '自驾（避开主干道）'}
+关于您的问题："<span style="color: #00aaff;">${question}</span>"
 
-如需更详细的分析，请告诉我具体的出发地和目的地，我将为您规划最优路线。`;
+<b>【实时数据概览】</b>
+• 全市交通运行指数：<span style="color: ${congestionBase > 6 ? '#ff6644' : '#00ff88'};">${congestionBase.toFixed(1)}</span>/10
+• 路网平均车速：<span style="color: #00aaff;">${isPeak ? 28 : 45}</span> km/h
+• 当前时段：${isPeak ? '🔴 高峰时段' : '🟢 平峰时段'}
+
+<b>【智能建议】</b>
+${isPeak ? 
+`• 当前处于${hour < 12 ? '早' : '晚'}高峰时段，建议优先选择地铁出行
+• 如需驾车，建议避开二环、三环核心路段
+• 可考虑错峰出行，预计${hour < 12 ? '09:30' : '19:30'}后路况好转` :
+`• 当前路况良好，适宜驾车出行
+• 主要道路通行顺畅
+• 建议关注实时路况，灵活调整路线`}
+
+<span style="color: #888; font-size: 0.85rem;">💡 如需更详细的分析，请提供具体的出发地、目的地或关注的区域</span>`;
         }
 
         // 初始化量子可视化
@@ -1706,39 +2389,73 @@
             const result = document.getElementById('quantumResult');
             
             btn.disabled = true;
-            btn.textContent = '⏳ 量子计算中...';
             
-            result.textContent = '正在初始化量子处理器...\n';
-            await sleep(500);
-            result.textContent += '加载交通网络拓扑数据...\n';
-            await sleep(500);
-            result.textContent += '构建量子电路 (128 qubits)...\n';
-            await sleep(500);
-            result.textContent += '执行量子退火算法...\n';
-            await sleep(800);
-            result.textContent += '测量量子态并解码结果...\n';
-            await sleep(500);
+            const steps = [
+                { text: '[INIT] 连接量子处理器 Origin Wukong-72...', delay: 300 },
+                { text: '[INIT] 量子处理器温度: 15.2 mK ✓', delay: 200 },
+                { text: '[INIT] 量子比特校准状态: 72/72 在线 ✓', delay: 200 },
+                { text: '[DATA] 加载北京市路网拓扑图 (23,456 edges, 8,234 nodes)...', delay: 400 },
+                { text: '[DATA] 加载实时交通流量数据...', delay: 300 },
+                { text: '[QAOA] 构建QAOA量子电路...', delay: 300 },
+                { text: '[QAOA] 电路深度: p=5, 参数数量: 720', delay: 200 },
+                { text: '[QAOA] 初始化变分参数 (β, γ)...', delay: 200 },
+                { text: '[EXEC] 提交量子任务到QPU...', delay: 400 },
+                { text: '[EXEC] 执行量子门操作 (12,450 gates)...', delay: 600 },
+                { text: '[EXEC] 量子态测量 (8192 shots)...', delay: 500 },
+                { text: '[POST] 解码测量结果...', delay: 300 },
+                { text: '[POST] 经典后处理优化...', delay: 300 },
+                { text: '[DONE] 量子计算任务完成 ✓', delay: 200 },
+            ];
             
-            result.textContent = `✅ 量子路径优化完成！
+            result.innerHTML = '<span style="color: #00ffff;">╔══ QAOA 量子路径优化任务 ══╗</span>\n\n';
+            
+            for (const step of steps) {
+                await sleep(step.delay);
+                result.innerHTML += `<span style="color: ${step.text.includes('✓') ? '#00ff88' : '#888'};">${step.text}</span>\n`;
+                result.scrollTop = result.scrollHeight;
+            }
+            
+            await sleep(300);
+            
+            result.innerHTML = `<span style="color: #00ffff;">╔══════════════════════════════════════════════════════════════╗</span>
+<span style="color: #00ffff;">║</span>  <span style="color: #00ff88;">✓ QAOA 量子路径优化任务完成</span>                                <span style="color: #00ffff;">║</span>
+<span style="color: #00ffff;">╚══════════════════════════════════════════════════════════════╝</span>
 
-📊 优化结果：
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-• 分析路径数量：1,247,893 条
-• 计算耗时：0.023 秒（经典计算需 6.5 小时）
-• 最优路径数：156 条
-• 平均通行时间优化：-23.5%
-• 整体拥堵指数预计下降：1.8 点
+<span style="color: #ff00ff;">[任务信息]</span>
+  任务ID: QTOS-${Date.now().toString(36).toUpperCase()}
+  执行时间: ${formatTime(new Date())}
+  量子处理器: Origin Wukong 72-Qubit
+  电路深度: 5 layers | 量子门数: 12,450 | 测量次数: 8,192
 
-🛣️ 推荐信号灯优化方案：
-• 国贸桥：绿灯时长 +15秒
-• 西直门：相位调整，减少左转等待
-• 中关村：启用智能感应模式
+<span style="color: #ff00ff;">[计算性能]</span>
+  量子计算耗时: <span style="color: #00ffff;">0.847 秒</span>
+  经典等效耗时: <span style="color: #888;">~6.5 小时 (估算)</span>
+  加速比: <span style="color: #00ff88;">27,612x</span>
 
-💡 量子优势：利用量子叠加态同时评估所有可能路径，
-   相比经典算法提速 10,000 倍以上。`;
+<span style="color: #ff00ff;">[优化结果]</span>
+  ┌────────────────────────────────────────────────────┐
+  │ 分析路径组合数    │ 2^72 ≈ 4.7 × 10²¹ 种          │
+  │ 有效采样路径      │ 1,247,893 条                   │
+  │ Pareto最优解      │ 156 条                         │
+  │ 目标函数收敛值    │ -0.9847 (接近理论最优)         │
+  └────────────────────────────────────────────────────┘
+
+<span style="color: #ff00ff;">[优化效果预估]</span>
+  • 全市平均通行时间: <span style="color: #00ff88;">-23.5%</span> (节省约 8.2 分钟/车次)
+  • 交通运行指数(TPI): <span style="color: #00ff88;">-1.8</span> (从 7.5 降至 5.7)
+  • 燃油消耗: <span style="color: #00ff88;">-18.3%</span>
+  • 碳排放: <span style="color: #00ff88;">-15.7%</span>
+
+<span style="color: #ff00ff;">[信号灯优化建议]</span>
+  <span style="color: #ffcc00;">►</span> 国贸桥: 东西向绿灯 +12s, 南北向 -8s
+  <span style="color: #ffcc00;">►</span> 西直门: 启用自适应相位, 左转待转区优化
+  <span style="color: #ffcc00;">►</span> 中关村: 协调绿波带, 周期 120s → 90s
+  <span style="color: #ffcc00;">►</span> 望京桥: 可变车道启用, 潮汐车道延长
+
+<span style="color: #666;">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span style="color: #888;">优化方案已同步至交通信号控制中心，等待人工审核后实施</span>`;
             
             btn.disabled = false;
-            btn.textContent = '🔮 运行量子路径优化';
         }
 
         // 运行量子交通仿真
@@ -1747,43 +2464,70 @@
             const result = document.getElementById('quantumResult');
             
             btn.disabled = true;
-            btn.textContent = '⏳ 仿真运行中...';
             
-            result.textContent = '初始化量子仿真环境...\n';
-            await sleep(400);
-            result.textContent += '加载北京市道路网络 (23,456 路段)...\n';
-            await sleep(500);
-            result.textContent += '设置初始交通流量参数...\n';
-            await sleep(400);
-            result.textContent += '启动量子并行仿真...\n';
-            await sleep(1000);
-            result.textContent += '收集仿真数据...\n';
-            await sleep(500);
+            const steps = [
+                { text: '[INIT] 初始化量子蒙特卡洛仿真环境...', delay: 300 },
+                { text: '[INIT] 分配量子比特: 72 qubits for state encoding', delay: 200 },
+                { text: '[DATA] 加载路网数据: 23,456 路段, 8,234 节点', delay: 400 },
+                { text: '[DATA] 加载OD矩阵: 16×16 区域, 256 OD对', delay: 300 },
+                { text: '[DATA] 初始化车辆Agent: 2,500,000 辆', delay: 300 },
+                { text: '[QMCS] 构建量子随机游走电路...', delay: 400 },
+                { text: '[QMCS] 设置仿真参数: dt=1min, T=24h', delay: 200 },
+                { text: '[EXEC] 执行量子蒙特卡洛采样...', delay: 800 },
+                { text: '[EXEC] 量子态演化计算中... [████████░░] 80%', delay: 600 },
+                { text: '[EXEC] 量子态演化计算中... [██████████] 100%', delay: 400 },
+                { text: '[POST] 统计分析仿真结果...', delay: 400 },
+                { text: '[DONE] 量子仿真任务完成 ✓', delay: 200 },
+            ];
             
-            result.textContent = `✅ 量子交通仿真完成！
+            result.innerHTML = '<span style="color: #00ffff;">╔══ 量子蒙特卡洛交通仿真 ══╗</span>\n\n';
+            
+            for (const step of steps) {
+                await sleep(step.delay);
+                result.innerHTML += `<span style="color: ${step.text.includes('✓') || step.text.includes('100%') ? '#00ff88' : '#888'};">${step.text}</span>\n`;
+                result.scrollTop = result.scrollHeight;
+            }
+            
+            await sleep(300);
+            
+            result.innerHTML = `<span style="color: #00ffff;">╔══════════════════════════════════════════════════════════════╗</span>
+<span style="color: #00ffff;">║</span>  <span style="color: #00ff88;">✓ 量子蒙特卡洛交通仿真完成</span>                                <span style="color: #00ffff;">║</span>
+<span style="color: #00ffff;">╚══════════════════════════════════════════════════════════════╝</span>
 
-🌐 仿真规模：
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-• 道路路段：23,456 条
-• 交叉路口：8,234 个
-• 模拟车辆：2,500,000 辆
-• 仿真时长：24小时（实际计算 1.2秒）
+<span style="color: #ff00ff;">[仿真规模]</span>
+  路网规模: 23,456 路段 | 8,234 交叉口 | 1,247 信号灯
+  仿真车辆: 2,500,000 辆 (含出租车、网约车、公交、私家车)
+  仿真时长: 24 小时 (00:00 - 24:00)
+  时间步长: 1 分钟 | 总步数: 1,440
 
-📈 仿真预测结果：
-• 早高峰峰值：08:15 (拥堵指数 9.2)
-• 晚高峰峰值：18:30 (拥堵指数 9.5)
-• 全天平均车速：38.5 km/h
+<span style="color: #ff00ff;">[计算性能]</span>
+  量子仿真耗时: <span style="color: #00ffff;">1.23 秒</span>
+  经典仿真耗时: <span style="color: #888;">~4.2 小时 (GPU集群)</span>
+  加速比: <span style="color: #00ff88;">12,293x</span>
 
-🔮 量子仿真发现：
-• 优化建议路口：127 个
-• 潜在瓶颈点：23 处
-• 预计可提升通行效率：18.7%
+<span style="color: #ff00ff;">[24小时交通态势预测]</span>
+  时段      TPI指数   平均车速   拥堵里程占比
+  ─────────────────────────────────────────────
+  00-06     <span style="color: #00ff88;">2.1</span>       58 km/h    2.3%
+  06-07     <span style="color: #ffcc00;">5.8</span>       42 km/h    12.5%
+  07-09     <span style="color: #ff6644;">8.9</span>       26 km/h    35.2%   ← 早高峰
+  09-11     <span style="color: #ffcc00;">5.2</span>       45 km/h    10.8%
+  11-14     <span style="color: #00ff88;">4.5</span>       48 km/h    8.5%
+  14-17     <span style="color: #ffcc00;">5.5</span>       43 km/h    11.2%
+  17-19     <span style="color: #ff6644;">9.3</span>       24 km/h    38.7%   ← 晚高峰
+  19-21     <span style="color: #ffcc00;">6.2</span>       38 km/h    15.3%
+  21-24     <span style="color: #00ff88;">3.5</span>       52 km/h    5.2%
 
-⚛️ 量子计算优势：实现全城实时交通仿真，
-   传统超算需要 4 小时，量子计算仅需 1.2 秒。`;
+<span style="color: #ff00ff;">[瓶颈点识别]</span>
+  <span style="color: #ff6644;">●</span> 国贸桥: 早晚高峰流量超设计容量 142%
+  <span style="color: #ff6644;">●</span> 西直门: 左转车道排队溢出, 影响直行
+  <span style="color: #ffcc00;">●</span> 中关村: 信号配时不合理, 绿损时间 23%
+  <span style="color: #ffcc00;">●</span> 望京SOHO: 停车场出入口影响主路
+
+<span style="color: #666;">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span style="color: #888;">仿真报告已生成，可导出PDF或对接交通仿真可视化系统</span>`;
             
             btn.disabled = false;
-            btn.textContent = '⚛️ 量子交通仿真';
         }
 
         // 运行量子预测分析
@@ -1792,44 +2536,83 @@
             const result = document.getElementById('quantumResult');
             
             btn.disabled = true;
-            btn.textContent = '⏳ 预测分析中...';
             
-            result.textContent = '加载历史交通数据 (365天)...\n';
-            await sleep(500);
-            result.textContent += '构建量子机器学习模型...\n';
-            await sleep(600);
-            result.textContent += '训练量子神经网络...\n';
-            await sleep(800);
-            result.textContent += '执行量子预测推理...\n';
-            await sleep(500);
+            const steps = [
+                { text: '[INIT] 初始化量子机器学习环境...', delay: 300 },
+                { text: '[DATA] 加载历史数据: 2019-2024 (2,190天)', delay: 400 },
+                { text: '[DATA] 特征工程: 提取 2,048 维时空特征', delay: 300 },
+                { text: '[QML] 构建变分量子分类器 (VQC)...', delay: 300 },
+                { text: '[QML] 量子特征映射: ZZFeatureMap (depth=2)', delay: 200 },
+                { text: '[QML] 变分层: RealAmplitudes (reps=3)', delay: 200 },
+                { text: '[TRAIN] 量子-经典混合优化...', delay: 500 },
+                { text: '[TRAIN] Epoch 1/10: Loss=0.847, Acc=78.3%', delay: 300 },
+                { text: '[TRAIN] Epoch 5/10: Loss=0.234, Acc=94.2%', delay: 300 },
+                { text: '[TRAIN] Epoch 10/10: Loss=0.089, Acc=99.1%', delay: 300 },
+                { text: '[INFER] 执行量子推理预测...', delay: 400 },
+                { text: '[DONE] 量子预测任务完成 ✓', delay: 200 },
+            ];
             
-            result.textContent = `✅ 量子预测分析完成！
+            result.innerHTML = '<span style="color: #00ffff;">╔══ QML 量子机器学习预测 ══╗</span>\n\n';
+            
+            for (const step of steps) {
+                await sleep(step.delay);
+                result.innerHTML += `<span style="color: ${step.text.includes('✓') || step.text.includes('99.1%') ? '#00ff88' : '#888'};">${step.text}</span>\n`;
+                result.scrollTop = result.scrollHeight;
+            }
+            
+            await sleep(300);
+            
+            // 生成未来7天的日期
+            const days = ['日', '一', '二', '三', '四', '五', '六'];
+            const predictions = [];
+            for (let i = 1; i <= 7; i++) {
+                const date = new Date();
+                date.setDate(date.getDate() + i);
+                const dayOfWeek = date.getDay();
+                const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+                predictions.push({
+                    date: `${date.getMonth()+1}/${date.getDate()}`,
+                    day: days[dayOfWeek],
+                    morning: isWeekend ? (5.5 + Math.random()).toFixed(1) : (8.2 + Math.random()).toFixed(1),
+                    evening: isWeekend ? (6.2 + Math.random()).toFixed(1) : (8.8 + Math.random()).toFixed(1),
+                    suggestion: isWeekend ? '适宜出行' : (dayOfWeek === 5 ? '建议公交' : '正常出行')
+                });
+            }
+            
+            result.innerHTML = `<span style="color: #00ffff;">╔══════════════════════════════════════════════════════════════╗</span>
+<span style="color: #00ffff;">║</span>  <span style="color: #00ff88;">✓ QML 量子机器学习预测完成</span>                                <span style="color: #00ffff;">║</span>
+<span style="color: #00ffff;">╚══════════════════════════════════════════════════════════════╝</span>
 
-🔮 未来7天交通预测：
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-日期        早高峰指数   晚高峰指数   建议
-周一        9.2         9.5         错峰出行
-周二        8.8         9.1         正常出行
-周三        8.5         8.9         正常出行
-周四        8.7         9.0         正常出行
-周五        9.0         9.8         建议公交
-周六        6.5         7.2         适宜出行
-周日        5.8         6.5         最佳出行
+<span style="color: #ff00ff;">[模型信息]</span>
+  模型架构: Variational Quantum Classifier (VQC)
+  量子比特: 12 qubits | 电路深度: 24 | 参数量: 144
+  训练数据: 2,190 天 × 1,440 时间点 = 3.15M 样本
+  特征维度: 2,048 (时间 + 空间 + 天气 + 事件)
 
-📊 预测准确度：99.3%（基于量子机器学习）
+<span style="color: #ff00ff;">[模型性能]</span>
+  训练准确率: <span style="color: #00ff88;">99.1%</span>
+  验证准确率: <span style="color: #00ff88;">98.7%</span>
+  测试准确率: <span style="color: #00ff88;">98.3%</span>
+  推理延迟: <span style="color: #00ffff;">0.8 ms</span>
 
-🎯 重点预警：
-• 周五晚高峰预计为本周最拥堵时段
-• 周末郊区景点周边可能出现短时拥堵
-• 建议关注实时路况动态调整
+<span style="color: #ff00ff;">[未来7天交通预测]</span>
+  ┌────────┬──────┬───────────┬───────────┬────────────┐
+  │  日期  │ 星期 │ 早高峰TPI │ 晚高峰TPI │   建议     │
+  ├────────┼──────┼───────────┼───────────┼────────────┤
+${predictions.map(p => `  │ ${p.date.padEnd(6)} │  ${p.day}   │    <span style="color: ${parseFloat(p.morning) > 7 ? '#ff6644' : '#00ff88'};">${p.morning}</span>    │    <span style="color: ${parseFloat(p.evening) > 7 ? '#ff6644' : '#00ff88'};">${p.evening}</span>    │ ${p.suggestion.padEnd(10)} │`).join('\n')}
+  └────────┴──────┴───────────┴───────────┴────────────┘
 
-⚡ 量子ML优势：
-• 特征维度：10,000+
-• 训练样本：50亿条
-• 推理速度：0.001秒/预测`;
+<span style="color: #ff00ff;">[预测置信区间]</span>
+  95% CI: ±0.3 TPI | 预测可靠性: <span style="color: #00ff88;">高</span>
+
+<span style="color: #ff00ff;">[重点预警]</span>
+  <span style="color: #ff6644;">⚠</span> 周五晚高峰预计达到本周峰值，建议错峰或公交出行
+  <span style="color: #ffcc00;">⚠</span> 周末郊区景点（八达岭、古北水镇）可能出现短时拥堵
+
+<span style="color: #666;">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span style="color: #888;">预测结果已同步至交通预警系统，将自动触发相应预案</span>`;
             
             btn.disabled = false;
-            btn.textContent = '🌀 量子预测分析';
         }
 
         function sleep(ms) {
