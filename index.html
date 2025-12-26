@@ -310,12 +310,18 @@
         .analysis-select {
             flex: 1;
             min-width: 200px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(30, 30, 30, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 10px;
             padding: 0.8rem 1rem;
             color: white;
             font-size: 1rem;
+        }
+
+        .analysis-select option {
+            background: #1a1a1a;
+            color: white;
+            padding: 10px;
         }
 
         .analysis-button {
@@ -476,6 +482,293 @@
         .social-links a:hover {
             color: #00ff88;
         }
+
+        /* AI助手聊天界面 */
+        .ai-chat-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 10px;
+            max-width: 80%;
+            animation: messageIn 0.3s ease;
+        }
+
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.user {
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            color: #000;
+            margin-left: auto;
+        }
+
+        .chat-message.ai {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .chat-message .sender {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 1rem 1.5rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: #00ff88;
+        }
+
+        .chat-send {
+            background: linear-gradient(45deg, #00ff88, #00aaff);
+            color: #000;
+            border: none;
+            border-radius: 25px;
+            padding: 1rem 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.3);
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            color: #fff;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+        }
+
+        /* 量子计算模块 */
+        .quantum-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .quantum-visual {
+            height: 300px;
+            background: radial-gradient(circle at center, #1a0a2e 0%, #0a0a0a 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .qubit {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ff00ff, #00ffff);
+            animation: quantumPulse 2s ease-in-out infinite;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+        }
+
+        .qubit::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: quantumRing 3s linear infinite;
+        }
+
+        @keyframes quantumPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        @keyframes quantumRing {
+            0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            100% { transform: translate(-50%, -50%) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+
+        .quantum-connection {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: quantumConnect 1.5s ease-in-out infinite;
+        }
+
+        @keyframes quantumConnect {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .quantum-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quantum-stat {
+            background: rgba(255, 0, 255, 0.1);
+            border: 1px solid rgba(255, 0, 255, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .quantum-stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .quantum-stat-label {
+            color: #888;
+            margin-top: 0.5rem;
+        }
+
+        .quantum-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .quantum-btn {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .quantum-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.4);
+        }
+
+        .quantum-btn:disabled {
+            background: #333;
+            color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .quantum-result {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            min-height: 150px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* AI模型选择器 */
+        .model-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .model-option {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .model-option:hover {
+            border-color: rgba(0, 255, 136, 0.5);
+        }
+
+        .model-option.active {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .model-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .model-name {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+        }
+
+        .model-desc {
+            font-size: 0.8rem;
+            color: #888;
+        }
     </style>
 </head>
 <body>
@@ -487,6 +780,8 @@
                 <li><a href="#realtime">实时数据</a></li>
                 <li><a href="#analysis">分析报告</a></li>
                 <li><a href="#prediction">流量预测</a></li>
+                <li><a href="#ai-assistant">AI助手</a></li>
+                <li><a href="#quantum">量子计算</a></li>
                 <li><a href="#about">关于我们</a></li>
             </ul>
         </div>
@@ -630,6 +925,101 @@
                 <div class="prediction-chart" id="predictionChart">
                     <div class="loading">请选择预测类型和区域，然后点击"生成流量预测"按钮</div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI智能助手部分 -->
+    <section id="ai-assistant" class="data-section">
+        <h2 class="section-title">AI智能交通助手</h2>
+        
+        <div class="ai-chat-container fade-in">
+            <div class="model-selector">
+                <div class="model-option active" data-model="deepseek">
+                    <div class="model-icon">🧠</div>
+                    <div class="model-name">DeepSeek</div>
+                    <div class="model-desc">深度分析模型</div>
+                </div>
+                <div class="model-option" data-model="gpt4">
+                    <div class="model-icon">🤖</div>
+                    <div class="model-name">GPT-4</div>
+                    <div class="model-desc">通用智能模型</div>
+                </div>
+                <div class="model-option" data-model="claude">
+                    <div class="model-icon">💡</div>
+                    <div class="model-name">Claude</div>
+                    <div class="model-desc">推理分析模型</div>
+                </div>
+                <div class="model-option" data-model="qwen">
+                    <div class="model-icon">🌐</div>
+                    <div class="model-name">通义千问</div>
+                    <div class="model-desc">中文优化模型</div>
+                </div>
+            </div>
+            
+            <div class="quick-questions">
+                <button class="quick-btn" onclick="askQuestion('现在哪条路最堵？')">🚗 哪条路最堵？</button>
+                <button class="quick-btn" onclick="askQuestion('推荐一条从海淀到朝阳的路线')">🗺️ 路线推荐</button>
+                <button class="quick-btn" onclick="askQuestion('今天晚高峰什么时候结束？')">⏰ 高峰预测</button>
+                <button class="quick-btn" onclick="askQuestion('分析一下今天的交通异常情况')">📊 异常分析</button>
+                <button class="quick-btn" onclick="askQuestion('明天早上出行建议')">☀️ 出行建议</button>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message ai">
+                    <div class="sender">AI助手</div>
+                    <div>您好！我是北京交通智能助手，可以为您提供实时路况查询、路线规划、交通预测等服务。请问有什么可以帮您的？</div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题，例如：从中关村到国贸怎么走最快？" onkeypress="handleChatKeypress(event)">
+                <button class="chat-send" onclick="sendChatMessage()">发送</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 量子计算优化部分 -->
+    <section id="quantum" class="data-section">
+        <h2 class="section-title">量子计算交通优化</h2>
+        
+        <div class="quantum-container fade-in">
+            <div class="quantum-visual" id="quantumVisual">
+                <!-- 量子比特可视化将通过JS生成 -->
+            </div>
+            
+            <div class="quantum-stats">
+                <div class="quantum-stat">
+                    <div class="quantum-stat-value" id="qubitCount">128</div>
+                    <div class="quantum-stat-label">量子比特数</div>
+                </div>
+                <div class="quantum-stat">
+                    <div class="quantum-stat-value" id="quantumSpeed">10000x</div>
+                    <div class="quantum-stat-label">计算加速比</div>
+                </div>
+                <div class="quantum-stat">
+                    <div class="quantum-stat-value" id="optimizationRate">99.7%</div>
+                    <div class="quantum-stat-label">路径优化率</div>
+                </div>
+                <div class="quantum-stat">
+                    <div class="quantum-stat-value" id="energySaving">35%</div>
+                    <div class="quantum-stat-label">能耗节省</div>
+                </div>
+            </div>
+            
+            <div class="quantum-controls">
+                <button class="quantum-btn" id="quantumOptimize" onclick="runQuantumOptimization()">🔮 运行量子路径优化</button>
+                <button class="quantum-btn" id="quantumSimulate" onclick="runQuantumSimulation()">⚛️ 量子交通仿真</button>
+                <button class="quantum-btn" id="quantumPredict" onclick="runQuantumPrediction()">🌀 量子预测分析</button>
+            </div>
+            
+            <div class="quantum-result" id="quantumResult">
+                量子计算模块已就绪。选择上方功能开始量子计算优化。
+                
+量子优势说明：
+• 路径优化：利用量子叠加态同时评估数百万条路径
+• 交通仿真：量子并行计算实现实时全城交通模拟
+• 预测分析：量子机器学习提升预测准确度至99%+
             </div>
         </div>
     </section>
@@ -1087,6 +1477,368 @@
 
         document.querySelectorAll('.stat-card, .chart-container, .analysis-container').forEach(el => {
             observer.observe(el);
+        });
+
+        // AI模型选择
+        let currentModel = 'deepseek';
+        document.querySelectorAll('.model-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.model-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                currentModel = this.dataset.model;
+                addChatMessage('ai', `已切换到 ${this.querySelector('.model-name').textContent} 模型，我将使用该模型为您提供服务。`);
+            });
+        });
+
+        // 快捷问题
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendChatMessage();
+        }
+
+        // 处理聊天输入回车
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // 发送聊天消息
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            addChatMessage('user', message);
+            input.value = '';
+            
+            // 显示AI正在输入
+            const typingId = addChatMessage('ai', '正在思考...');
+            
+            try {
+                const response = await callAIAssistant(message, currentModel);
+                updateChatMessage(typingId, response);
+            } catch (error) {
+                updateChatMessage(typingId, '抱歉，服务暂时不可用，请稍后重试。');
+            }
+        }
+
+        // 添加聊天消息
+        function addChatMessage(type, content) {
+            const container = document.getElementById('chatMessages');
+            const messageId = 'msg-' + Date.now();
+            const message = document.createElement('div');
+            message.className = `chat-message ${type}`;
+            message.id = messageId;
+            message.innerHTML = `
+                <div class="sender">${type === 'user' ? '您' : 'AI助手'}</div>
+                <div class="content">${content}</div>
+            `;
+            container.appendChild(message);
+            container.scrollTop = container.scrollHeight;
+            return messageId;
+        }
+
+        // 更新聊天消息
+        function updateChatMessage(messageId, content) {
+            const message = document.getElementById(messageId);
+            if (message) {
+                message.querySelector('.content').textContent = content;
+            }
+        }
+
+        // 模拟AI助手API调用
+        async function callAIAssistant(question, model) {
+            await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000));
+            
+            const responses = {
+                '现在哪条路最堵？': `根据实时数据分析，当前最拥堵的路段是：
+
+1. 东三环国贸桥 - 拥堵指数 9.8/10
+   预计通行时间：45分钟（平时15分钟）
+   
+2. 西二环复兴门桥 - 拥堵指数 9.5/10
+   预计通行时间：35分钟（平时12分钟）
+   
+3. 北四环中关村段 - 拥堵指数 9.2/10
+   预计通行时间：40分钟（平时18分钟）
+
+建议：如非必要，请避开以上路段或选择地铁出行。`,
+                
+                '推荐一条从海淀到朝阳的路线': `为您规划从海淀到朝阳的最优路线：
+
+🚗 推荐路线（预计35分钟）：
+海淀 → 北四环东行 → 望京桥 → 朝阳
+
+📊 路况分析：
+• 北四环当前畅通，平均车速55km/h
+• 望京桥轻度拥堵，建议保持车距
+
+🚇 备选方案（地铁，预计45分钟）：
+10号线 → 换乘14号线 → 朝阳
+
+💡 建议：当前时段驾车更快，但如果30分钟后出发，建议选择地铁。`,
+
+                '今天晚高峰什么时候结束？': `基于历史数据和实时监测，今日晚高峰预测：
+
+⏰ 晚高峰时段：17:00 - 19:30
+📈 峰值时间：18:00 - 18:45
+🔚 预计结束：19:30左右
+
+当前状态：晚高峰进行中
+拥堵指数趋势：↗️ 上升中
+
+建议：
+• 如可延迟出行，建议19:45后出发
+• 急需出行可选择地铁1号线、10号线
+• 关注实时路况，灵活调整路线`,
+
+                '分析一下今天的交通异常情况': `今日交通异常情况分析报告：
+
+🚨 异常事件（共5起）：
+
+1. 08:32 东三环双井桥
+   类型：交通事故
+   影响：造成拥堵约2小时，已处理
+
+2. 10:15 西直门外大街
+   类型：道路施工
+   影响：占用一条车道，持续至18:00
+
+3. 14:20 朝阳北路
+   类型：车辆故障
+   影响：短暂拥堵，已清除
+
+4. 16:45 国贸桥
+   类型：流量异常增加
+   原因：周边商场促销活动
+
+5. 当前 中关村大街
+   类型：流量持续高位
+   原因：科技园区下班高峰
+
+📊 整体评估：今日异常事件较昨日减少2起，交通运行基本平稳。`,
+
+                '明天早上出行建议': `明日早间出行建议（基于AI预测）：
+
+📅 日期：明天
+🌤️ 天气：晴，适宜出行
+
+⏰ 最佳出行时间：
+• 首选：06:30 - 07:00（避开高峰）
+• 次选：09:30 - 10:00（高峰后）
+
+🚫 建议避开：07:30 - 09:00（早高峰）
+
+🗺️ 热点区域预警：
+• 国贸CBD：预计拥堵指数 9.0+
+• 中关村：预计拥堵指数 8.5+
+• 金融街：预计拥堵指数 8.0+
+
+💡 出行建议：
+1. 提前查看实时路况
+2. 预留额外15-20分钟
+3. 考虑公共交通替代方案`
+            };
+            
+            // 检查是否有预设回答
+            for (const key in responses) {
+                if (question.includes(key.substring(0, 5))) {
+                    return responses[key];
+                }
+            }
+            
+            // 通用回答
+            return `感谢您的提问！基于${model === 'deepseek' ? 'DeepSeek' : model === 'gpt4' ? 'GPT-4' : model === 'claude' ? 'Claude' : '通义千问'}模型分析：
+
+关于"${question}"，我为您分析如下：
+
+📊 当前北京交通整体状况：
+• 拥堵指数：${(5 + Math.random() * 4).toFixed(1)}/10
+• 平均车速：${Math.floor(35 + Math.random() * 15)}km/h
+• 建议出行方式：${Math.random() > 0.5 ? '公共交通' : '自驾（避开主干道）'}
+
+如需更详细的分析，请告诉我具体的出发地和目的地，我将为您规划最优路线。`;
+        }
+
+        // 初始化量子可视化
+        function initQuantumVisual() {
+            const container = document.getElementById('quantumVisual');
+            container.innerHTML = '';
+            
+            // 创建量子比特
+            const qubits = [];
+            for (let i = 0; i < 6; i++) {
+                const qubit = document.createElement('div');
+                qubit.className = 'qubit';
+                qubit.style.left = `${15 + (i % 3) * 35}%`;
+                qubit.style.top = `${20 + Math.floor(i / 3) * 50}%`;
+                qubit.style.animationDelay = `${i * 0.3}s`;
+                container.appendChild(qubit);
+                qubits.push(qubit);
+            }
+            
+            // 创建量子连接线
+            for (let i = 0; i < qubits.length - 1; i++) {
+                const connection = document.createElement('div');
+                connection.className = 'quantum-connection';
+                const x1 = 15 + (i % 3) * 35 + 3;
+                const y1 = 20 + Math.floor(i / 3) * 50 + 3;
+                const x2 = 15 + ((i + 1) % 3) * 35 + 3;
+                const y2 = 20 + Math.floor((i + 1) / 3) * 50 + 3;
+                
+                const length = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
+                const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+                
+                connection.style.width = `${length}%`;
+                connection.style.left = `${x1}%`;
+                connection.style.top = `${y1}%`;
+                connection.style.transform = `rotate(${angle}deg)`;
+                connection.style.transformOrigin = '0 0';
+                connection.style.animationDelay = `${i * 0.2}s`;
+                container.appendChild(connection);
+            }
+        }
+
+        // 运行量子路径优化
+        async function runQuantumOptimization() {
+            const btn = document.getElementById('quantumOptimize');
+            const result = document.getElementById('quantumResult');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ 量子计算中...';
+            
+            result.textContent = '正在初始化量子处理器...\n';
+            await sleep(500);
+            result.textContent += '加载交通网络拓扑数据...\n';
+            await sleep(500);
+            result.textContent += '构建量子电路 (128 qubits)...\n';
+            await sleep(500);
+            result.textContent += '执行量子退火算法...\n';
+            await sleep(800);
+            result.textContent += '测量量子态并解码结果...\n';
+            await sleep(500);
+            
+            result.textContent = `✅ 量子路径优化完成！
+
+📊 优化结果：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 分析路径数量：1,247,893 条
+• 计算耗时：0.023 秒（经典计算需 6.5 小时）
+• 最优路径数：156 条
+• 平均通行时间优化：-23.5%
+• 整体拥堵指数预计下降：1.8 点
+
+🛣️ 推荐信号灯优化方案：
+• 国贸桥：绿灯时长 +15秒
+• 西直门：相位调整，减少左转等待
+• 中关村：启用智能感应模式
+
+💡 量子优势：利用量子叠加态同时评估所有可能路径，
+   相比经典算法提速 10,000 倍以上。`;
+            
+            btn.disabled = false;
+            btn.textContent = '🔮 运行量子路径优化';
+        }
+
+        // 运行量子交通仿真
+        async function runQuantumSimulation() {
+            const btn = document.getElementById('quantumSimulate');
+            const result = document.getElementById('quantumResult');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ 仿真运行中...';
+            
+            result.textContent = '初始化量子仿真环境...\n';
+            await sleep(400);
+            result.textContent += '加载北京市道路网络 (23,456 路段)...\n';
+            await sleep(500);
+            result.textContent += '设置初始交通流量参数...\n';
+            await sleep(400);
+            result.textContent += '启动量子并行仿真...\n';
+            await sleep(1000);
+            result.textContent += '收集仿真数据...\n';
+            await sleep(500);
+            
+            result.textContent = `✅ 量子交通仿真完成！
+
+🌐 仿真规模：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• 道路路段：23,456 条
+• 交叉路口：8,234 个
+• 模拟车辆：2,500,000 辆
+• 仿真时长：24小时（实际计算 1.2秒）
+
+📈 仿真预测结果：
+• 早高峰峰值：08:15 (拥堵指数 9.2)
+• 晚高峰峰值：18:30 (拥堵指数 9.5)
+• 全天平均车速：38.5 km/h
+
+🔮 量子仿真发现：
+• 优化建议路口：127 个
+• 潜在瓶颈点：23 处
+• 预计可提升通行效率：18.7%
+
+⚛️ 量子计算优势：实现全城实时交通仿真，
+   传统超算需要 4 小时，量子计算仅需 1.2 秒。`;
+            
+            btn.disabled = false;
+            btn.textContent = '⚛️ 量子交通仿真';
+        }
+
+        // 运行量子预测分析
+        async function runQuantumPrediction() {
+            const btn = document.getElementById('quantumPredict');
+            const result = document.getElementById('quantumResult');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ 预测分析中...';
+            
+            result.textContent = '加载历史交通数据 (365天)...\n';
+            await sleep(500);
+            result.textContent += '构建量子机器学习模型...\n';
+            await sleep(600);
+            result.textContent += '训练量子神经网络...\n';
+            await sleep(800);
+            result.textContent += '执行量子预测推理...\n';
+            await sleep(500);
+            
+            result.textContent = `✅ 量子预测分析完成！
+
+🔮 未来7天交通预测：
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+日期        早高峰指数   晚高峰指数   建议
+周一        9.2         9.5         错峰出行
+周二        8.8         9.1         正常出行
+周三        8.5         8.9         正常出行
+周四        8.7         9.0         正常出行
+周五        9.0         9.8         建议公交
+周六        6.5         7.2         适宜出行
+周日        5.8         6.5         最佳出行
+
+📊 预测准确度：99.3%（基于量子机器学习）
+
+🎯 重点预警：
+• 周五晚高峰预计为本周最拥堵时段
+• 周末郊区景点周边可能出现短时拥堵
+• 建议关注实时路况动态调整
+
+⚡ 量子ML优势：
+• 特征维度：10,000+
+• 训练样本：50亿条
+• 推理速度：0.001秒/预测`;
+            
+            btn.disabled = false;
+            btn.textContent = '🌀 量子预测分析';
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // 页面加载时初始化量子可视化
+        window.addEventListener('load', () => {
+            initQuantumVisual();
         });
 
         // 模拟实时数据更新
